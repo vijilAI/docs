@@ -381,6 +381,8 @@ The deployment must set `TEAM_PROVIDER_KEYS_ENV` and grant Console permission to
 
 A tool manifest declares the tools an Agent expects to call. Each entry associates a tool name with its endpoint and expected SPIFFE identity. The manifest signature protects this inventory from undetected modification.
 
+The tool identities the runtime verifies come from your own SPIRE deployment. Vijil Identify issues identities to registered Agents and their executions, not to tools.
+
 Verify the manifest signature against a trusted public key before you pass the manifest to `TrustRuntime`. The runtime loads the manifest and uses it for endpoint attestation; `attest()` does not verify the manifest signature.
 
 Pass a `Path` or a loaded `ToolManifest` to the runtime:
