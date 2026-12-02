@@ -135,7 +135,7 @@ All SDK calls route through the gateway. Resolution order, highest priority firs
 
 ## Team Selection
 
-Every team-scoped SDK call runs against one team. `client.team_id` shows the team the client resolved to. Following is the resolution order, with the highest priority listed first:
+Every team-scoped SDK call runs against one team. `client.team_id` shows the team the client resolved. See the resolution order below, with the highest priority first:
 
 1. A `team_id=` argument passed to a method that accepts one
 2. The `VIJIL_TEAM_ID` environment variable
@@ -143,9 +143,9 @@ Every team-scoped SDK call runs against one team. `client.team_id` shows the tea
 4. The first team in the access token
 
 <Warning>
-`vijil-sdk` 0.1.72 and later read `VIJIL_TEAM_ID` ahead of the config file. If a stale value is in your environment, you need to unset it.
+`vijil-sdk` 0.1.72 and later read `VIJIL_TEAM_ID` ahead of the config file. If a stale value is in your environment, unset it.
 
-An access token carries every team its creator belongs to, including their personal team, in no defined order. In CI/CD, always set `VIJIL_TEAM_ID` to the team that owns the Agent.
+An access token carries every team its creator belongs to, including their personal team, in no guaranteed order. In CI/CD, always set `VIJIL_TEAM_ID` to the team that owns the Agent.
 </Warning>
 
 ```bash
