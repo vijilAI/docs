@@ -843,7 +843,7 @@ The NLB alias hosted zone ID differs by region — see the [full list in AWS doc
 
 ## Step 6: Database Migrations
 
-Migrations run automatically as Helm `pre-install` and `pre-upgrade` hooks. Helm deletes each Job on success; a failed one stays in `vijil-console` and fails the install.
+Migrations run automatically as Helm `pre-install` and `pre-upgrade` hooks. Helm deletes each Job when successful; a failed one stays in `vijil-console` and fails the install.
 
 To retry a failed migration by hand once the pods are `Running`:
 
