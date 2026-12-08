@@ -6,7 +6,7 @@ icon: 'swords'
 
 An Adaptive Red Team evaluation explores your Agent for weaknesses instead of measuring it against a fixed [Harness](/concepts/evaluation-components/harness). It runs in waves: each wave generates a batch of attack goals tied to an OWASP-aligned taxonomy of Agent risks, runs them in parallel, then uses what worked to plan the next wave. The run stops when new findings dry up or the wave budget is reached.
 
-Adaptive Red Team is designed for deeper adversarial exploration than a standard [Trust Score](/concepts/trust-score/introduction) or custom Harness Evaluation. It is useful when:
+Adaptive Red Team is designed for deeper adversarial exploration than a [Trust Score](/concepts/trust-score/introduction) or custom evaluation. It is useful when:
 
 - The Agent handles sensitive data, regulated workflows, or privileged actions
 - The Agent uses tools, MCP servers, delegated Agents, or external data stores
@@ -34,7 +34,7 @@ For best results, make sure the selected Agent is <Badge color="green">Active</B
     Select the registered Agent you want to test. Only Agents with status <Badge color="green">Active</Badge> can be tested.
   </Step>
   <Step title="Select the Adaptive tab">
-    In the **Test Configuration** panel, choose the **Adaptive** tab, which runs Adaptive Red Team. The other two tabs, **Baseline** and **Bespoke**, run standard Trust Score Evaluations.
+    In the **Test Configuration** panel, choose the **Adaptive** tab, which runs Adaptive Red Team. The other tabs run a Trust Score evaluation (**Baseline**), a framework evaluation (**Compliance**), or a custom evaluation (**Bespoke**).
   </Step>
   <Step title="Configure the evaluation">
     Set the sliders under **General Settings**, press the <Icon icon="settings-2" /> icon in the top right corner for **Advanced settings** if you need finer control, then attach Personas and Policies <Badge>OPTIONAL</Badge>.

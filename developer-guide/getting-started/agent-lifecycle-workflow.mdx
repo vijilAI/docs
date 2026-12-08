@@ -33,7 +33,7 @@ flowchart LR
 | **Improve** | Remediate weaknesses found during Evaluate | Reviewed Agent, Policy, and Guard changes |
 | **Re-evaluate** | Confirm that the changes worked | Evaluation results comparison and release decision |
 | **Deploy** | Release through your delivery pipeline | Production Agent reconnected to the platform |
-| **Monitor** | Observe production behavior | [Dome Metrics](/owner-guide/protect-in-production/observability), events, logs, and traces |
+| **Monitor** | Observe production behavior | [Dome Telemetry](/owner-guide/protect-in-production/observability), events, logs, and traces |
 
 The Console records **Registered**, **Tested**, and **Protected** [Agent stages](/owner-guide/register-agents/registering-agents#agent-stage). If you use [Darwin](/concepts/platform/darwin), accepting a proposal moves the Agent to the **Adapted** stage.
 
@@ -115,7 +115,7 @@ If the Agent runs only on your workstation, follow [Evaluate a Local Agent](/dev
 
 A [Diamond Evaluation](/developer-guide/evaluate/overview) measures the Agent against known standards. Start with a baseline Trust Score Evaluation, then run Adaptive Red Team to search for weaknesses that fixed tests might miss.
 
-### Establish the Trust Baseline
+### Establish a Trust Score
 
 <Tabs>
   <Tab title="Console">
@@ -214,7 +214,7 @@ Use the [Console Guardrail guide](/owner-guide/protect-in-production/configuring
     5. Configure Early Exit.
     6. Test representative safe and unsafe inputs.
     7. Save and Apply the configuration.
-    8. Send staging traffic through the Agent and confirm that Dome Metrics receives it.
+    8. Send staging traffic through the Agent and confirm that Dome Telemetry receives it.
   </Tab>
   <Tab title="SDK">
     1. Use [`client.protect()`](/developer-guide/sdk/lifecycle-methods#client-protect) to associate the Dome configuration with the Agent.
@@ -391,12 +391,12 @@ Your deployment should:
 
 ## 7. Monitor and Continue the Lifecycle
 
-Use [Dome Metrics](/owner-guide/protect-in-production/observability) to investigate threats, tune protection, and catch behavior changes after deployment.
+Use [Dome Telemetry](/owner-guide/protect-in-production/observability) to investigate threats, tune protection, and catch behavior changes after deployment.
 
 <Tabs>
   <Tab title="Console">
     1. Open the Agent and select **Monitor**.
-    2. Review traffic, inbound and outbound blocks, errors, and P99 latency.
+    2. Review traffic, input and output blocks, errors, and P99 latency.
     3. Inspect Threat Breakdown, Guard Performance, Events, logs, and traces.
     4. Confirm that production traffic appears under the expected Agent.
   </Tab>
@@ -451,7 +451,7 @@ New findings restart the lifecycle at Improve. Apply a reviewed change, re-evalu
 | Dome blocks normal traffic | Inspect [Dome traces](/owner-guide/protect-in-production/observability#open-logs-and-traces) and tune the responsible Detector |
 | The CI/CD gate fails | Check the Evaluation status, Trust Score, configured threshold, and [SDK credentials](/developer-guide/sdk/setup#authentication) |
 | The platform uses the old Agent endpoint | [Update the registered Agent](/owner-guide/register-agents/registering-agents#manage-agents) after deployment |
-| Dome Metrics is empty | Follow the [empty-state checks](/owner-guide/protect-in-production/observability#empty-states) for integration, traffic, Agent ID, and telemetry |
+| Dome Telemetry is empty | Follow the [empty-state checks](/owner-guide/protect-in-production/observability#empty-states) for integration, traffic, Agent ID, and telemetry |
 | Adaptation calls fail | Confirm [Darwin availability](/concepts/platform/darwin) for the deployment |
 
 ## Next Steps
@@ -472,7 +472,7 @@ New findings restart the lifecycle at Improve. Apply a reviewed change, re-evalu
   <Card title="Use Guardrails" icon="shield" href="/developer-guide/protect/using-guardrails">
     Integrate Dome into the Agent request path.
   </Card>
-  <Card title="Observability" icon="eye" href="/developer-guide/protect/observability">
+  <Card title="Dome Telemetry" icon="eye" href="/developer-guide/protect/observability">
     Track Guardrail decisions, logs, and traces.
   </Card>
 </CardGroup>

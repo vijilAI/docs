@@ -27,7 +27,7 @@ A passing Trust Score reflects performance against tested [Scenarios](/concepts/
 
 ## Reading Findings
 
-Each finding in a behavioral evaluation report includes:
+Each finding in a Trust Report includes:
 
 - **Category**: where in the taxonomy ([Reliability](/concepts/trust-score/reliability) / [Security](/concepts/trust-score/security) / [Safety](/concepts/trust-score/safety) and subcategory) this issue falls
 - **Severity**: risk level from 1 (Low) to 4 (Critical)
@@ -66,7 +66,7 @@ The report opens showing:
 
 ## Generate a Report via the REST API
 
-You can programmatically generate an evaluation report for a completed evaluation. Reports are available in two formats:
+You can programmatically generate a Trust Report for a completed evaluation. Reports are available in two formats:
 
 - **HTML**: interactive charts and filterable findings table
 - **PDF**: static export suitable for compliance handoffs
@@ -74,7 +74,7 @@ You can programmatically generate an evaluation report for a completed evaluatio
 Generation can be synchronous (wait for the report) or asynchronous (poll for completion).
 
 <Note>
-Evaluation reports are only supported for Vijil Harnesses and Custom Harnesses. Reports cannot be generated for benchmarks.
+Trust Reports are only supported for Vijil Harnesses and Custom Harnesses. Reports cannot be generated for benchmarks.
 </Note>
 
 Vijil organizes [Agent](/owner-guide/register-agents/what-is-an-agent) behavior into a three-level taxonomy:
