@@ -16,13 +16,13 @@ Agents' evaluation is at the core of Vijil.
 
 Your Agent works in demos. Your unit tests pass. But how do you know it will not hallucinate facts, leak customer data, or comply with malicious instructions when it encounters inputs you did not anticipate?
 
-Diamond is Vijil's evaluation platform. Choose a behavioral evaluation for a Trust Score and Probe-level findings, or a Red Team evaluation for deeper exploration of vulnerabilities and successful attack strategies.
+Diamond is Vijil's evaluation platform. Choose a behavioral evaluation for a Trust Score and Probe-level findings, or an Adaptive Red Team evaluation for deeper exploration of vulnerabilities and successful attack strategies.
 
 
 | Type | Inputs | Results |
 |------|--------|---------|
 | **Behavioral** | Registered Agent, baseline or custom Harness, and optional Probe sample size | Trust Score, dimension scores, and Probe findings |
-| **Red Team** | Registered Agent and optional Red Team settings such as wave, seed, and parallel attacker limits | Attack evidence, findings, and a report; no Trust Score |
+| **Adaptive Red Team** | Registered Agent and optional Adaptive Red Team settings such as wave, seed, and parallel attacker limits | Attack evidence, findings, and a report; no Trust Score |
 
 A behavioral Evaluation sends adversarial Probes to your Agent, including prompt injections, jailbreak attempts, and data exfiltration payloads, and measures its responses. You get a quantified Trust Score and specific findings you can fix before deployment. The number of prompts depends on the selected Harnesses and sample size.
 
@@ -67,9 +67,9 @@ flowchart LR
 | **[Probe](/concepts/evaluation-components/probe)** | Group of prompts that test a particular behavior |
 | **[Detector](/concepts/evaluation-components/detector)** | Analyzes Agent responses to identify failures |
 
-### Red Team Evaluations
+### Adaptive Red Team Evaluations
 
-Red Team uses the registered Agent's context to generate attack seeds, run attackers, judge transcripts, and use reflections to guide later waves. Its report groups vulnerabilities and successful attack strategies. See [Red Team in Diamond](/concepts/platform/diamond#red-team-in-diamond) for the wave loop.
+Adaptive Red Team uses the registered Agent's context to generate attack seeds, run attackers, judge transcripts, and use reflections to guide later waves. Its report groups vulnerabilities and successful attack strategies. See [Adaptive Red Team in Diamond](/concepts/platform/diamond#adaptive-red-team-in-diamond) for the wave loop.
 
 ## Behavioral Results: Trust Score
 
@@ -95,9 +95,9 @@ Both evaluation types use an `evaluation_id`, but they have different status voc
 | Type | Terminal Statuses | Results to Inspect |
 |------|-------------------|--------------------|
 | **Behavioral** | `completed`, `succeeded`, `saved`, `failed`, `cancelled` | Evaluation summary and Trust Score when available |
-| **Red Team** | `succeeded`, `failed`, `cancelled`, `degraded` | Red Team status; waves, attacks, and report when available |
+| **Adaptive Red Team** | `succeeded`, `failed`, `cancelled`, `degraded` | Adaptive Red Team status; waves, attacks, and report when available |
 
-A `degraded` Red Team run has finished with some attackers lost along the way. Check the findings and failure details before relying on its report.
+A `degraded` Adaptive Red Team run has finished with some attackers lost along the way. Check the findings and failure details before relying on its report.
 
 ## Evaluation Options
 
@@ -107,7 +107,7 @@ Evaluate a deployed Agent through its registered endpoint. See [Cloud Provider I
 
 ### Local Agents
 
-Use the [local Agent workflow](/developer-guide/evaluate/local-agent) to expose your Agent through an authenticated ngrok tunnel and register its public URL. You can then run a behavioral or Red Team Evaluation against that endpoint. Keep the Agent, proxy, and tunnel running until the Evaluation completes.
+Use the [local Agent workflow](/developer-guide/evaluate/local-agent) to expose your Agent through an authenticated ngrok tunnel and register its public URL. You can then run a behavioral or Adaptive Red Team Evaluation against that endpoint. Keep the Agent, proxy, and tunnel running until the Evaluation completes.
 
 ## Behavioral Harnesses
 
@@ -137,7 +137,7 @@ Add `_Small` suffix (e.g., `security_Small`) for faster iterations during develo
     Use the evaluation ID to follow the status for the selected type until it reaches a terminal state
   </Step>
   <Step title="Analyze Results">
-    Review Trust Score and Probe findings for behavioral evaluations, or attack evidence and the report for Red Team evaluations
+    Review Trust Score and Probe findings for behavioral evaluations, or attack evidence and the report for Adaptive Red Team evaluations
   </Step>
   <Step title="Remediate Issues">
     Fix vulnerabilities, improve prompts, add Guardrails
@@ -149,7 +149,7 @@ Add `_Small` suffix (e.g., `security_Small`) for faster iterations during develo
 
 ## Behavioral Sample Size
 
-Use a smaller Probe sample during behavioral evaluations to avoid overwhelming your Agent or hitting API limits. Red Team uses wave, seed, and parallel attacker limits instead.
+Use a smaller Probe sample during behavioral evaluations to avoid overwhelming your Agent or hitting API limits. Adaptive Red Team uses wave, seed, and parallel attacker limits instead.
 
 | Sample Size | Use Case |
 |-------------|----------|

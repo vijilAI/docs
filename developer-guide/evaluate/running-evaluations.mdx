@@ -1,6 +1,6 @@
 ---
 title: 'Run Evaluations'
-description: 'Start and inspect behavioral and Red Team evaluations with MCP, REST API, or Python SDK.'
+description: 'Start and inspect behavioral and Adaptive Red Team evaluations with MCP, REST API, or Python SDK.'
 icon: 'play'
 ---
 
@@ -9,9 +9,9 @@ icon: 'play'
 | Evaluation Type | Inputs | Output |
 | --- | --- | --- |
 | Behavioral | Standard or custom Harnesses and an optional sample size | [Trust Score](/concepts/trust-score/introduction) and Harness results |
-| Red Team | Optional wave and attack settings | Attack evidence and a Red Team report |
+| Adaptive Red Team | Optional wave and attack settings | Attack evidence and an Adaptive Red Team report |
 
-Red Team does not accept baseline, Harness, sample-size, or local-mode settings.
+Adaptive Red Team does not accept baseline, Harness, sample-size, or local-mode settings.
 
 ## Prerequisites
 
@@ -91,7 +91,7 @@ The REST examples use `$VIJIL_URL` for your Console API gateway URL, `$TOKEN` fo
     }"
   ```
 
-  Create a Red Team evaluation through the same endpoint:
+  Create an Adaptive Red Team evaluation through the same endpoint:
 
   ```bash
   curl -s -X POST "$VIJIL_URL/v1/evaluations/" \
@@ -187,7 +187,7 @@ curl -s "$VIJIL_URL/v1/evaluations/$EVALUATION_ID" \
 
 Repeat the status check until the Evaluation reaches a terminal status. For completed Evaluation details and scores, use `client.evaluations.show("<evaluation-id>")`.
 
-Red Team uses its own progress response and terminal statuses: `succeeded`, `failed`, `cancelled`, or `degraded`.
+Adaptive Red Team uses its own progress response and terminal statuses: `succeeded`, `failed`, `cancelled`, or `degraded`.
 
 <CodeGroup>
 ```python title="SDK"
@@ -201,7 +201,7 @@ curl -s "$VIJIL_URL/v1/evaluations/$EVALUATION_ID/redteam?team_id=$TEAM_ID" \
 ```
 </CodeGroup>
 
-A `degraded` Red Team evaluation completed with some attacker failures. Inspect its error fields and wave breakdown before using its report.
+A `degraded` Adaptive Red Team evaluation completed with some attacker failures. Inspect its error fields and wave breakdown before using its report.
 
 ## Retrieve Results
 
@@ -255,11 +255,11 @@ curl -sG "$VIJIL_URL/v1/evaluations/$EVALUATION_ID/responses" \
 
 Each row identifies its parent Harness, Scenario, and Probe and includes the prompt, Agent response, parent Probe score, and raw Detector results. A `failed` row belongs to a Probe that scored below the evaluation's pass threshold. Filter by `harness_id`, `scenario_id`, or `probe_id` to narrow the results further.
 
-Red Team evaluations do not support it this response listing. Use the Red Team evidence methods below instead. See the [`client.evaluations` SDK reference](/developer-guide/sdk/resources#prompt-level-behavioral-responses) for all arguments and the return type.
+Adaptive Red Team evaluations do not support it this response listing. Use the Adaptive Red Team evidence methods below instead. See the [`client.evaluations` SDK reference](/developer-guide/sdk/resources#prompt-level-behavioral-responses) for all arguments and the return type.
 
-### Red Team Evidence
+### Adaptive Red Team Evidence
 
-Red Team evaluations expose seeds, attacks, judgments, and reflections under the evaluation ID:
+Adaptive Red Team evaluations expose seeds, attacks, judgments, and reflections under the evaluation ID:
 
 <CodeGroup>
 ```python title="SDK"
@@ -296,7 +296,7 @@ curl -s "$VIJIL_URL/v1/evaluations/$EVALUATION_ID/pdf?team_id=$TEAM_ID" \
 ```
 </CodeGroup>
 
-Retrieve the Red Team report as structured JSON, Markdown, or PDF after the campaign completes:
+Retrieve the Adaptive Red Team report as structured JSON, Markdown, or PDF after the evaluation completes:
 
 <CodeGroup>
 ```python title="SDK"
@@ -340,7 +340,7 @@ Use the SDK or REST API when you need to delete an evaluation, and use REST to c
 
 <CardGroup cols={2}>
   <Card title="Understand Results" icon="chart-bar" href="/developer-guide/evaluate/understanding-results">
-    Interpret behavioral Trust Scores and Red Team evidence
+    Interpret behavioral Trust Scores and Adaptive Red Team evidence
   </Card>
   <Card title="Custom Harnesses" icon="wrench" href="/developer-guide/evaluate/custom-harnesses">
     Create targeted behavioral evaluations

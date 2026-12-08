@@ -1,11 +1,11 @@
 ---
 title: "How Evaluation Works"
-description: "How Diamond runs behavioral evaluations with Harnesses and Red Team evaluations with adaptive waves."
+description: "How Diamond runs behavioral evaluations with Harnesses and Adaptive Red Team evaluations with adaptive waves."
 icon: 'clipboard-check'
 ---
 
 <Tip>
-**TL;DR:** Diamond supports behavioral and Red Team evaluations. Behavioral evaluations use a four-layer hierarchy: [Harness](/concepts/evaluation-components/harness), [Scenario](/concepts/evaluation-components/scenario), [Probe](/concepts/evaluation-components/probe), and [Detector](/concepts/evaluation-components/detector). Red Team evaluations use adaptive waves to find vulnerabilities and produce a report.
+**TL;DR:** Diamond supports behavioral and Adaptive Red Team evaluations. Behavioral evaluations use a four-layer hierarchy: [Harness](/concepts/evaluation-components/harness), [Scenario](/concepts/evaluation-components/scenario), [Probe](/concepts/evaluation-components/probe), and [Detector](/concepts/evaluation-components/detector). Adaptive Red Team evaluations use adaptive waves to find vulnerabilities and produce a report.
 </Tip>
 
 The [Trust Score](/concepts/trust-score/introduction) measures [reliability](/concepts/trust-score/reliability), [security](/concepts/trust-score/security), and [safety](/concepts/trust-score/safety). But how do you actually test for these properties? You cannot just ask an agent *"**are you trustworthy?**"*. You need to [Probe](/concepts/evaluation-components/probe) its behavior systematically, across hundreds of [Scenarios](/concepts/evaluation-components/scenario), looking for specific failure modes.
@@ -59,13 +59,13 @@ The next highest level consists of [Scenarios](/concepts/evaluation-components/s
 
 At the topmost level, [Harnesses](/concepts/evaluation-components/harness) group Scenarios to produce a Trust Score or custom report. A behavioral evaluation requires at least one Harness. The Vijil Trust Score combines Security, Safety, and Reliability Harnesses.
 
- ## Where Red Team Fits
+ ## Where Adaptive Red Team Fits
 
-[Red Team](/concepts/red-team/introduction) is another Diamond evaluation type. It runs adaptive waves against a registered [Agent](/owner-guide/register-agents/what-is-an-agent) without a Harness. A Red Team run produces findings and a report rather than a Trust Score.
+[Adaptive Red Team](/concepts/red-team/introduction) is another Diamond evaluation type. It runs adaptive waves against a registered [Agent](/owner-guide/register-agents/what-is-an-agent) without a Harness. An Adaptive Red Team run produces findings and a report rather than a Trust Score.
 
-The Red Team evaluation starts from a risk taxonomy and the registered Agent context. In each wave it generates attack seeds, runs attackers against the Agent, judges the transcripts, and reflects on what worked to plan the next wave.
+The Adaptive Red Team evaluation starts from a risk taxonomy and the registered Agent context. In each wave it generates attack seeds, runs attackers against the Agent, judges the transcripts, and reflects on what worked to plan the next wave.
 
-Use behavioral evaluations when you need reproducible score evidence. Use Red Team when you need deeper adversarial exploration of security, safety, policy, and data leakage risks. Both appear in Diamond's [evaluation workflow](/owner-guide/run-evaluations/running-evaluations).
+Use behavioral evaluations when you need reproducible score evidence. Use Adaptive Red Team when you need deeper adversarial exploration of security, safety, policy, and data leakage risks. Both appear in Diamond's [evaluation workflow](/owner-guide/run-evaluations/running-evaluations).
 
 Learn more about Trust Score components:
 <Columns cols={2}>

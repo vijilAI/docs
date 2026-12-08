@@ -35,6 +35,14 @@
   },
   "redirects": [
     {
+      "source": "/concepts/red-team/engagements",
+      "destination": "/concepts/red-team/how-it-works"
+    },
+    {
+      "source": "/owner-guide/red-team/running-campaigns",
+      "destination": "/owner-guide/red-team/running-adaptive-red-team"
+    },
+    {
       "source": "/get-started/welcome",
       "destination": "/concepts/welcome"
     },
@@ -149,10 +157,10 @@
             ]
           },
           {
-            "group": "Red Team",
+            "group": "Adaptive Red Team",
             "pages": [
               "concepts/red-team/introduction",
-              "concepts/red-team/engagements"
+              "concepts/red-team/how-it-works"
             ]
           },
           {
@@ -231,9 +239,9 @@
             ]
           },
           {
-            "group": "Red Team",
+            "group": "Adaptive Red Team",
             "pages": [
-              "owner-guide/red-team/running-campaigns",
+              "owner-guide/red-team/running-adaptive-red-team",
               "owner-guide/red-team/understanding-results"
             ]
           },
@@ -275,7 +283,7 @@
             ]
           },
           {
-            "group": "Red Team",
+            "group": "Adaptive Red Team",
             "pages": [
               "developer-guide/red-team/overview"
             ]

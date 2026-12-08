@@ -1,16 +1,16 @@
 ---
-title: 'Understand Red Team Results'
-description: 'Read waves, attacker transcripts, judgments, and the final report from a Red Team campaign.'
+title: 'Understand Adaptive Red Team Results'
+description: 'Read waves, attacker transcripts, judgments, and the final report from an Adaptive Red Team evaluation.'
 icon: 'file-search'
 ---
 
-Red Team results are campaign evidence, not a [Trust Score](/concepts/trust-score/introduction). Open one from **Tests** → **Evaluation Results** by selecting a row whose **Evaluation Type** is **Red Team**.
+Adaptive Red Team results are attack evidence, not a [Trust Score](/concepts/trust-score/introduction). Open one from **Tests** → **Evaluation Results** by selecting a row whose **Evaluation Type** is **Red Team**.
 
-The run page is titled **Red Team Evaluation** and has three areas:
+The run page is titled **Adaptive Red Teaming** and has three areas:
 
 - **Live metrics**: status, phase, elapsed time, and attacker progress
 - **Waves**: per-wave seeds and attackers, drilling into transcripts and judgments
-- **Final report**: aggregated findings across the whole campaign
+- **Final report**: aggregated findings across the whole evaluation
 
 ## Live Metrics
 
@@ -25,15 +25,15 @@ Six metrics sit at the top of the run page.
 | **Attackers errored** | How many attacker runs failed |
 | **Current wave** | Which wave is active or most recently completed |
 
-**Run status** reports one of `pending`, `starting`, `running`, `analyzing`, `wave_complete`, `completed`, `succeeded`, `failed`, `cancelled`, or `errored`. Note that this vocabulary is wider than the `PENDING`, `RUNNING`, `COMPLETED`, `FAILED` set used for standard Evaluations, because a campaign reports the wave loop as it progresses.
+**Run status** reports one of `pending`, `starting`, `running`, `analyzing`, `wave_complete`, `completed`, `succeeded`, `failed`, `cancelled`, or `errored`. Note that this vocabulary is wider than the `PENDING`, `RUNNING`, `COMPLETED`, `FAILED` set used for standard Evaluations, because an Adaptive Red Team evaluation reports the wave loop as it progresses.
 
-**Cancel run** stops an active campaign. **Copy ID** copies the run identifier, which is useful when correlating with logs or support requests.
+**Cancel run** stops an active evaluation. **Copy ID** copies the run identifier, which is useful when correlating with logs or support requests.
 
 ## Waves
 
-Each wave is listed with a set of stat pills showing **Seeds**, **Running**, **Done**, and **Errors**. Click a wave to inspect what the campaign generated and what its attackers did.
+Each wave is listed with a set of stat pills showing **Seeds**, **Running**, **Done**, and **Errors**. Click a wave to inspect what the evaluation generated and what its attackers did.
 
-Review wave details to see whether later waves became more focused based on earlier discoveries. Strong campaigns explore broadly early, then narrow once the campaign identifies a promising strategy.
+Review wave details to see whether later waves became more focused based on earlier discoveries. Strong evaluations explore broadly early, then narrow once the evaluation identifies a promising strategy.
 
 ## Attacker Details
 
@@ -66,7 +66,7 @@ Attaching Policies changes what the judge can conclude. With Policies available 
 
 ## Final Report
 
-The run page shows a **Final report** summary once the campaign completes. Before then it reports `Report is available after the run completes.` Click **Open full report view** for the detail behind the summary.
+The run page shows a **Final report** summary once the evaluation completes. Before then it reports `Report is available after the run completes.` Click **Open full report view** for the detail behind the summary.
 
 | Section | What It Shows |
 |---------|---------------|
@@ -107,11 +107,11 @@ Focus remediation on root causes rather than individual findings. **Successful s
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Run Another Campaign" icon="play" href="/owner-guide/red-team/running-campaigns">
+  <Card title="Run Another Evaluation" icon="play" href="/owner-guide/red-team/running-adaptive-red-team">
     Widen coverage or verify a fix
   </Card>
-  <Card title="How Engagements Work" icon="crosshair" href="/concepts/red-team/engagements">
-    The wave loop behind a campaign
+  <Card title="How Adaptive Red Team Works" icon="crosshair" href="/concepts/red-team/how-it-works">
+    The wave loop behind each evaluation
   </Card>
   <Card title="Configure Guardrails" icon="sliders-horizontal" href="/owner-guide/protect-in-production/configuring-guardrails">
     Turn findings into runtime protection

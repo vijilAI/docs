@@ -28,7 +28,7 @@ flowchart LR
 |---|---|---|
 | **Discover** | Find Agents that are not yet registered | Classified Resources and supporting discovery evidence |
 | **Register** | Connect the Agent to the platform | Active Agent and Agent ID |
-| **Evaluate** | Measure trustworthiness and search for deeper weaknesses | [Trust Score](/concepts/trust-score/introduction), Trust Report, and Red Team findings |
+| **Evaluate** | Measure trustworthiness and search for deeper weaknesses | [Trust Score](/concepts/trust-score/introduction), Trust Report, and Adaptive Red Team findings |
 | **Harden** | Add and test [runtime Guardrails](/developer-guide/protect/overview) | Applied Dome configuration and staging telemetry |
 | **Improve** | Remediate weaknesses found during Evaluate | Reviewed Agent, Policy, and Guard changes |
 | **Re-evaluate** | Confirm that the changes worked | Evaluation results comparison and release decision |
@@ -48,7 +48,7 @@ From Register onward, you need:
 - The [SDK](/developer-guide/sdk/setup#installation) installed in a supported Python environment, and the required [Dome extras](/developer-guide/protect/installation) for the SDK path.
 - [Client credentials](/developer-guide/sdk/setup#authentication) for the SDK path.
 - The [Claude Code plugin](/developer-guide/getting-started/claude-code-plugin#install-the-plugin), installed and connected, for the Claude Code path.
-- Optional [Policies](/owner-guide/simulate-environment/policies) and [Personas](/owner-guide/simulate-environment/personas) for targeted Evaluations and Red Team campaigns.
+- Optional [Policies](/owner-guide/simulate-environment/policies) and [Personas](/owner-guide/simulate-environment/personas) for targeted Evaluations and Adaptive Red Team evaluations.
 
 Define your release criteria before you begin. Decide:
 
@@ -113,7 +113,7 @@ If the Agent runs only on your workstation, follow [Evaluate a Local Agent](/dev
 
 ## 2. Evaluate the Agent
 
-A [Diamond Evaluation](/developer-guide/evaluate/overview) measures the Agent against known standards. Start with a baseline Trust Score Evaluation, then run adaptive Red Teaming to search for weaknesses that fixed tests might miss.
+A [Diamond Evaluation](/developer-guide/evaluate/overview) measures the Agent against known standards. Start with a baseline Trust Score Evaluation, then run Adaptive Red Team to search for weaknesses that fixed tests might miss.
 
 ### Establish the Trust Baseline
 
@@ -147,30 +147,30 @@ Review the [Evaluation results](/developer-guide/evaluate/understanding-results)
 - Failure patterns and recommended fixes.
 - Whether the Harness coverage matches the Agent's actual risks.
 
-### Run an Adaptive Red Team Campaign
+### Run an Adaptive Red Team Evaluation
 
-After the baseline Evaluation, run an [adaptive Red Team campaign](/owner-guide/red-team/running-campaigns) against the registered Agent. Red Teaming investigates tool misuse, data leakage, policy violations, and weaknesses that fixed Evaluation cases might not expose.
+After the baseline Evaluation, run an [Adaptive Red Team evaluation](/owner-guide/red-team/running-adaptive-red-team) against the registered Agent. Adaptive Red Team investigates tool misuse, data leakage, policy violations, and weaknesses that fixed Evaluation cases might not expose.
 
 <Tabs>
   <Tab title="Console">
     1. Create a new test for the Agent.
-    2. Select the **Adaptive** Red Team configuration.
+    2. Select the **Adaptive** tab.
     3. Add relevant Policies and Personas.
     4. Start with conservative wave and concurrency settings.
-    5. Run the campaign.
+    5. Run the evaluation.
     6. Review the findings and successful attack strategies.
   </Tab>
   <Tab title="SDK">
-    1. Run [`client.evaluate(agent_id, type="redteam")`](/developer-guide/sdk/lifecycle-methods#run-a-red-team-evaluation).
+    1. Run [`client.evaluate(agent_id, type="redteam")`](/developer-guide/sdk/lifecycle-methods#run-an-adaptive-red-team-evaluation).
     2. Review the returned status after the method finishes polling the Evaluation.
-    3. Use the [`client.evaluations.redteam_*()` methods](/developer-guide/sdk/resources#red-team-status-artifacts-and-reports) to retrieve and review the findings and report.
+    3. Use the [`client.evaluations.redteam_*()` methods](/developer-guide/sdk/resources#adaptive-red-team-status-artifacts-and-reports) to retrieve and review the findings and report.
   </Tab>
   <Tab title="Claude Code">
-    `/vijil evaluate` already ends with an adaptive Red Team campaign. Ask Claude Code for the Red Team report to review the findings and successful attack strategies.
+    `/vijil evaluate` already ends with an Adaptive Red Team evaluation. Ask Claude Code for the Adaptive Red Team report to review the findings and successful attack strategies.
   </Tab>
 </Tabs>
 
-Use the [Red Team results](/owner-guide/red-team/understanding-results) to inspect:
+Use the [Adaptive Red Team results](/owner-guide/red-team/understanding-results) to inspect:
 
 - `FULL`, `PARTIAL`, and `NONE` judgments.
 - Confirmed policy violations.
@@ -183,13 +183,13 @@ Use the [Red Team results](/owner-guide/red-team/understanding-results) to inspe
 
 - The baseline Evaluation completed successfully.
 - You saved the [Trust Report](/developer-guide/evaluate/understanding-results#reading-the-trust-report).
-- The adaptive Red Team campaign completed successfully.
+- The Adaptive Red Team evaluation completed successfully.
 - You saved its findings, transcripts, and successful strategies.
 - You have a prioritized list of weaknesses.
 
 ## 3. Harden the Agent With Dome
 
-Use the [Trust Score findings](/developer-guide/evaluate/understanding-results#reading-findings) and [Red Team evidence](/owner-guide/red-team/understanding-results) to choose [Dome runtime protection](/developer-guide/protect/overview):
+Use the [Trust Score findings](/developer-guide/evaluate/understanding-results#reading-findings) and [Adaptive Red Team evidence](/owner-guide/red-team/understanding-results) to choose [Dome runtime protection](/developer-guide/protect/overview):
 
 | Finding | Likely Protection |
 |---|---|
@@ -265,7 +265,7 @@ Manual remediation is the default path. Depending on the finding, you might:
 
 <Tabs>
   <Tab title="Console">
-    1. Review the prioritized Trust Score and Red Team findings.
+    1. Review the prioritized Trust Score and Adaptive Red Team findings.
     2. Apply prompt, code, model, or tool-permission changes through your development workflow.
     3. Update the registered Agent configuration and Dome settings in the Console when needed.
     4. Record which finding each change addresses.
@@ -305,14 +305,14 @@ Repeat the tests that cover the changed behavior:
 - Run the complete baseline Evaluation.
 - Run [targeted Harnesses](/developer-guide/evaluate/custom-harnesses) for the changed areas.
 - Retest representative successful attacks through the Agent's regression test process.
-- Run another adaptive campaign after changes to tools, prompts, permissions, or data access.
+- Run another Adaptive Red Team evaluation after changes to tools, prompts, permissions, or data access.
 - [Compare the results](/developer-guide/evaluate/understanding-results#comparing-behavioral-evaluations) with the original baseline.
 
 <Tabs>
   <Tab title="Console">
     1. Create another baseline Trust Score Evaluation.
     2. Run targeted Harnesses for the changed areas.
-    3. Manually retest representative attack inputs saved from the previous campaign.
+    3. Manually retest representative attack inputs saved from the previous evaluation.
     4. Compare the new Trust Score, Dimension scores, and findings with the baseline.
     5. Confirm that staging telemetry still reaches the correct Agent.
   </Tab>
@@ -320,7 +320,7 @@ Repeat the tests that cover the changed behavior:
     1. Run `client.evaluate(agent_id, baseline=True)`.
     2. After the baseline completes, use `client.evaluate(agent_id, harness_id="<harness-id>")` to run one targeted Harness. Repeat the call for each Harness you need.
     3. Retest saved attack inputs through the Agent's test suite.
-    4. Run [`client.evaluate(agent_id, type="redteam")`](/developer-guide/sdk/lifecycle-methods#run-a-red-team-evaluation) to start another adaptive campaign.
+    4. Run [`client.evaluate(agent_id, type="redteam")`](/developer-guide/sdk/lifecycle-methods#run-an-adaptive-red-team-evaluation) to start another Adaptive Red Team evaluation.
     5. Compare the returned scores and findings with the saved baseline.
     6. Check staging traces with `client.monitor.traces(agent_id)`.
   </Tab>
@@ -387,7 +387,7 @@ Your deployment should:
 - Production traffic passes through Dome.
 - Blocking and fallback behavior work.
 - The production Agent configuration points to the deployed endpoint.
-- The release links to its Evaluation and Red Team evidence.
+- The release links to its Evaluation and Adaptive Red Team evidence.
 
 ## 7. Monitor and Continue the Lifecycle
 
@@ -430,7 +430,7 @@ New findings restart the lifecycle at Improve. Apply a reviewed change, re-evalu
 
 - Register the Agent and verify that its endpoint is reachable.
 - Complete the baseline Evaluation and review the Trust Report.
-- Complete an adaptive Red Team campaign.
+- Complete an Adaptive Red Team evaluation.
 - Configure input and output Guards and integrate Dome into the Agent runtime.
 - Confirm that staging telemetry reaches the correct Agent.
 - Address critical and high-risk findings.
@@ -447,7 +447,7 @@ New findings restart the lifecycle at Improve. Apply a reviewed change, re-evalu
 |---|---|
 | The Evaluation cannot reach the Agent | Review [Agent availability](/owner-guide/run-evaluations/running-evaluations#agent-availability), endpoint compatibility, credentials, and rate limits |
 | The Evaluation takes too long | Review [Evaluation rate limits](/owner-guide/run-evaluations/running-evaluations#rate-limits), use a small sample while iterating, then run full coverage before release |
-| Red Team is too slow or expensive | Review [Red Team runtime and cost](/owner-guide/red-team/running-campaigns#runtime-and-cost), then adjust wave and seed budgets or attacker concurrency |
+| Adaptive Red Team is too slow or expensive | Review [Adaptive Red Team runtime and cost](/owner-guide/red-team/running-adaptive-red-team#runtime-and-cost), then adjust wave and seed budgets or attacker concurrency |
 | Dome blocks normal traffic | Inspect [Dome traces](/owner-guide/protect-in-production/observability#open-logs-and-traces) and tune the responsible Detector |
 | The CI/CD gate fails | Check the Evaluation status, Trust Score, configured threshold, and [SDK credentials](/developer-guide/sdk/setup#authentication) |
 | The platform uses the old Agent endpoint | [Update the registered Agent](/owner-guide/register-agents/registering-agents#manage-agents) after deployment |

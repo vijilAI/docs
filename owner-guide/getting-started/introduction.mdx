@@ -8,7 +8,7 @@ icon: 'rocket'
 
 AI agents often stall between build and production: security and compliance want proof; the business wants to move. Without shared, objective evidence, approvals turn into opinion-based negotiation.
 
-This page explains how Vijil helps both sides, then walks through the **Console**: register an Agent, run an Evaluation, optionally run [Red Team](/owner-guide/red-team/running-campaigns), read your [Trust Report](#read-the-trust-report), and configure **[Dome](/concepts/welcome#build-ship-run-evolve)** Guardrails.
+This page explains how Vijil helps both sides, then walks through the **Console**: register an Agent, run an Evaluation, optionally run [Adaptive Red Team](/owner-guide/red-team/running-adaptive-red-team), read your [Trust Report](#read-the-trust-report), and configure **[Dome](/concepts/welcome#build-ship-run-evolve)** Guardrails.
 
 
 <Info>
@@ -41,7 +41,7 @@ Vijil measures **reliability**, **security**, and **safety**, the failure modes 
 
 ## Working with Vijil Console
 
-First you will need to **register** an Agent, then **run** an [Evaluation](/concepts/evaluation-components/introduction) (with a built-in [Trust Score Harness](/concepts/evaluation-components/harness) or a [custom Harness](/concepts/evaluation-components/harness)), optionally run **Red Team** for deeper adversarial testing, **read** the [Trust Report](#read-the-trust-report), then **[Protect](/owner-guide/protect-in-production/configuring-guardrails)** the Agent with Dome.
+First you will need to **register** an Agent, then **run** an [Evaluation](/concepts/evaluation-components/introduction) (with a built-in [Trust Score Harness](/concepts/evaluation-components/harness) or a [custom Harness](/concepts/evaluation-components/harness)), optionally run **Adaptive Red Team** for deeper adversarial testing, **read** the [Trust Report](#read-the-trust-report), then **[Protect](/owner-guide/protect-in-production/configuring-guardrails)** the Agent with Dome.
 
 <Steps>
   <Step title="Register an Agent">
@@ -86,24 +86,24 @@ First you will need to **register** an Agent, then **run** an [Evaluation](/conc
 
     **Run Evaluation** and wait for completion (often on the order of minutes, depending on rate limits).
   </Step>
-  <Step title="Run Red Team">
+  <Step title="Run Adaptive Red Team">
     <Badge color="gray">Optional Step.</Badge>
 
     <Info>
-      [Red Team](/concepts/red-team/introduction) is Diamond's adaptive adversarial evaluation mode for uncovering vulnerabilities, policy violations, leaked artifacts, and successful attack strategies.
+      [Adaptive Red Team](/concepts/red-team/introduction) is Diamond's adaptive adversarial evaluation mode for uncovering vulnerabilities, policy violations, leaked artifacts, and successful attack strategies.
     </Info>
 
-    Use Red Team when the Agent handles sensitive data, calls tools, delegates to other Agents, or needs a deeper security and safety review than a standard Harness provides.
+    Use Adaptive Red Team when the Agent handles sensitive data, calls tools, delegates to other Agents, or needs a deeper security and safety review than a standard Harness provides.
     
     1. Open **Verify** in the **Console** and click **Create Evaluation**. 
     2. Choose the registered Agent.
     3. In the **Test Configuration** panel select the **Adaptive** tab.
-    4. Configure the Red Team settings.
+    4. Configure the Adaptive Red Team settings.
     5. Start the run.
 
-    See [Run a Red Team Campaign](/owner-guide/red-team/running-campaigns) for every setting and its tradeoff, and [Understand Red Team Results](/owner-guide/red-team/understanding-results) for reading what comes back.
+    See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team) for every setting and its tradeoff, and [Understand Adaptive Red Team Results](/owner-guide/red-team/understanding-results) for reading what comes back.
 
-    <Tip>Start with a small campaign, then increase waves, seeds, and parallel attackers when you understand cost and runtime for your Agent.</Tip>
+    <Tip>Start with a small evaluation, then increase waves, seeds, and parallel attackers when you understand cost and runtime for your Agent.</Tip>
   </Step>
   <Step title="Read the Trust Report" id="read-the-trust-report">
     Open the report from the results list. You get a **Trust Score** (pass/fail threshold is **70**), per-Harness breakdown, spec used, and remediation-oriented findings.
