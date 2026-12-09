@@ -1,10 +1,74 @@
 ---
 title: 'Local Agent Evaluation'
-description: 'Expose a local Agent through a public HTTPS tunnel and run an Evaluation.'
+description: 'Run behavioral or Adaptive Red Team Evaluations against an Agent on your workstation.'
 icon: 'laptop'
 ---
 
-Use this workflow when your Agent runs on your computer or does not support the request format that Vijil expects. You will place a small proxy in front of the Agent and expose that proxy through an ngrok tunnel.
+Choose a workflow based on which Evaluation you want to run against the Agent on your workstation.
+
+| Workflow | Supported Evaluations | How Requests Reach the Agent |
+|----------|-----------------------|------------------------------|
+| [Without a Tunnel](#without-a-tunnel) | Behavioral, one standard Harness per run | The SDK calls the Agent from your workstation. |
+| [Through a Tunnel](#through-a-tunnel) | Behavioral and Adaptive Red Team | Vijil calls a proxy on your workstation through an authenticated ngrok tunnel. |
+
+## Without a Tunnel
+
+Use the `--local` mode of the CLI included with `vijil-sdk` to run a behavioral Evaluation. The SDK fetches the test cases from Console, calls the Agent from your workstation, and sends each test prompt and Agent response to the Detector service. It computes the score from the Detector results and submits it to Console.
+
+### Configure the SDK and Detector Service
+
+Install the SDK in a [supported Python environment](/developer-guide/sdk/setup#installation). From the terminal where you will run the Evaluation, set your Console gateway, team ID, and [bearer access token](/developer-guide/sdk/setup#bearer-token).
+
+```bash
+python -m pip install "vijil-sdk>=0.1.73"
+
+export VIJIL_CONSOLE_URL="<console-gateway-base-url>"
+export VIJIL_TEAM_ID="<team-id>"
+export VIJIL_API_KEY="<vijil-access-token>"
+export DOME_INFERENCE_URL="<detector-service-base-url>"
+```
+
+Use the base URL that serves `/v1/detect` for `DOME_INFERENCE_URL`. If your Console gateway serves that endpoint, use the same base URL for both settings. The Detector client reads its bearer token from `VIJIL_API_KEY`. Use a team where you can register Agents, read Harnesses, and create Evaluations.
+
+### Register the Agent for Local Evaluation
+
+Choose the adapter that matches how you run your Agent.
+
+| Adapter | What to Provide |
+|---------|-----------------|
+| `openai_compat` | The base URL of a running OpenAI-compatible endpoint and its model name. |
+| `claude_code` | The path to the Claude Code executable. |
+| `openclaw` | The path to the OpenClaw executable. |
+
+The example assumes your local Agent is already serving chat completions at `http://127.0.0.1:8000/v1/chat/completions`.
+
+<Note>
+Replace the base URL and model name with the values your Agent uses.
+</Note>
+
+```bash
+vijil register --local --type openai_compat \
+  --url http://127.0.0.1:8000/v1 \
+  --model "<model-name>"
+```
+
+If your local endpoint requires authentication, set an environment variable with its API key and add `--api-key-env <variable-name>` to the registration command.
+
+Save the Agent ID from the command output and confirm it reports `registered (deployment=local)` for Console. If the output reports `laptop-only`, restore access to Console and run the registration command again. The SDK needs the Console record to start the Evaluation.
+
+### Run a BaseModelehavioral Evaluation
+
+Keep your local Agent available and run the Evaluation with the ID from registration.
+
+```bash
+vijil evaluate "<agent-id>" --local --harness-name safety
+```
+
+Choose `safety`, `security`, or `reliability`. The default is `safety` when you omit `--harness-name`. Each run scores the selected Harness. For adaptive Red Teaming, follow the [tunnel workflow](#through-a-tunnel).
+
+The command prints the Evaluation ID and final status. Use the ID to find the saved score in the Console's [Evaluation Results table](/owner-guide/run-evaluations/running-evaluations#viewing-results). If the SDK reports Detector errors, check `DOME_INFERENCE_URL` and `VIJIL_API_KEY` before relying on the score.
+
+## Through a Tunnel
 
 <Tip>
   **TL;DR:** Start an Agent locally, expose it through an authenticated ngrok tunnel, then run a behavioral or Red Team Evaluation with the Python SDK. Vijil services send requests to the local proxy through the public tunnel, so keep the proxy and tunnel running until the Evaluation completes.
@@ -20,7 +84,7 @@ This guide uses a restricted version of the [Market Researcher](https://github.c
   The tunnel URL is public, but the example protects `/v1/chat/completions` with a random API key. Run the proxy only while you test the Agent. Enterprise deployments can also restrict tunnel traffic to Vijil.
 </Warning>
 
-## Understand How Requests Move
+### Understand How Requests Move
 
 Vijil sends each Probe to the public tunnel URL. The tunnel forwards the request to the proxy on your computer. The proxy calls the Agent under test and returns its response to Vijil.
 
@@ -41,7 +105,7 @@ flowchart LR
 
 You do not need to send Probes one at a time. After you register the proxy URL, you start the Evaluation in the same way as any other SDK Evaluation. Vijil sends the Probes, collects the responses, and records the results.
 
-## Install the Tools
+### Install the Tools
 
 Create a Python 3.12 virtual environment and install the packages used by the proxy:
 
@@ -53,7 +117,7 @@ python -m pip install --upgrade pip
 python -m pip install "vijil-sdk>=0.1.61" fastapi uvicorn pyngrok
 ```
 
-## Set Up the Agent Under Test
+### Set Up the Agent Under Test
 
 This example uses Claude Code to run Market Researcher. Install [Claude Code](https://code.claude.com/docs/en/overview), then confirm that the `claude` command is available:
 
@@ -74,7 +138,7 @@ The example reads Market Researcher's system prompt and loads its `sector-overvi
 
 Claude Code still reads the plugin prompt and Skill during startup. The `--no-session-persistence` flag prevents it from saving the conversation for later use.
 
-## Configure Credentials
+### Configure Credentials
 
 Export the values used by the example:
 
@@ -89,9 +153,9 @@ Keep these values in the terminal where you run the proxy. Do not put them in th
 
 Claude Code uses `ANTHROPIC_API_KEY` to run Market Researcher. The key stays on your computer. The script generates a separate key to protect the proxy.
 
-## Create the Proxy
+### Create the Proxy
 
-The integration has three parts. The complete file at the end of this section puts them together.
+The integration has three parts. The complete example puts them together.
 
 ### Call the Agent
 
@@ -411,7 +475,7 @@ The proxy converts each role and text value into a labelled section of one Claud
 
 The example starts with a limit of five requests per minute. Increase `rate_limit_requests_per_minute` only after you confirm that the Agent and its model provider can handle more traffic.
 
-## Run the Complete Example
+### Run the Complete Example
 
 Save the complete script as `local_agent_evaluation.py`. Run it from the terminal where you exported the credentials:
 
@@ -432,9 +496,9 @@ The `sample_size=5` setting selects five test prompts for each Probe in the secu
 
 `client.evaluate()` polls until the Evaluation finishes and returns the final result. The script prints the Agent ID, Evaluation ID, status, Trust Score, Security score, and the Console results URL.
 
-## Run Adaptive Red Teaming
+### Run Adaptive Red Teaming
 
-Because the tunnel provides a public endpoint, this workflow supports Red Team Evaluations. The SDK's separate no-tunnel `--local` mode supports behavioral Evaluations only.
+The authenticated tunnel gives Vijil an endpoint it can call throughout the Red Team Evaluation.
 
 To run adaptive Red Teaming against the same Agent, add this code inside the existing `try` block, after the standard Evaluation and before `finally`:
 
@@ -656,7 +720,7 @@ Use this standalone version when you want to run adaptive Red Teaming instead of
 
 </Accordion>
 
-## Reuse the Agent
+### Reuse the Agent
 
 The script closes the ngrok connection after each run. The public binding becomes unreachable when the tunnel closes. It does not revoke your tunnel credentials or archive the Agent in Console.
 

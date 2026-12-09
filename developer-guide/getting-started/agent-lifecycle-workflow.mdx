@@ -42,8 +42,7 @@ The Console records **Registered**, **Tested**, and **Protected** [Agent stages]
 From Register onward, you need:
 
 - A Console account and access to a team.
-- An existing Agent with a reachable HTTP endpoint.
-- Credentials and rate-limit information for the Agent endpoint.
+- An existing Agent. The baseline and Adaptive Red Team steps in this guide require a reachable HTTP endpoint and its credentials and rate-limit information.
 - Permission to configure and deploy the Agent.
 - The [SDK](/developer-guide/sdk/setup#installation) installed in a supported Python environment, and the required [Dome extras](/developer-guide/protect/installation) for the SDK path.
 - [Client credentials](/developer-guide/sdk/setup#authentication) for the SDK path.
@@ -69,6 +68,11 @@ Use Discover when you do not have a complete inventory of the AI running in your
 Review the findings in the Console. When a Resource is an eligible Agent, [register the discovered Agent](/owner-guide/discover/registering-agents) and supply the endpoint, credentials, access level, and rate limit. Discover does not evaluate or protect the Agent. Once the Agent is active, continue with [Evaluate](#2-evaluate-the-agent). See [Get Started with Discover](/owner-guide/discover/introduction) for the full workflow.
 
 ## 1. Register the Agent
+
+If your Agent runs only on your workstation, choose a workflow before you register it:
+
+- For a behavioral check against one standard Harness, use the workflow without a tunnel. It includes its own registration and Evaluation steps. [Without a Tunnel](/developer-guide/evaluate/local-agent#without-a-tunnel)
+- For the baseline and Adaptive Red Team steps in this guide, register the Agent through an authenticated tunnel. Save the Agent ID and use it when you continue to [Evaluate the Agent](#2-evaluate-the-agent). [Through a Tunnel](/developer-guide/evaluate/local-agent#through-a-tunnel)
 
 Registration tells the platform how to reach the Agent and how much context it can use during testing. Choose the [access level](/owner-guide/register-agents/registering-agents#access-levels) that matches the information you can provide:
 
@@ -105,11 +109,11 @@ Registration tells the platform how to reach the Agent and how much context it c
 
 ### Checkpoint
 
+For an Agent registered with a reachable endpoint:
+
 - The Agent appears as **Active**.
 - The Console can reach its endpoint.
 - You saved the Agent ID.
-
-If the Agent runs only on your workstation, follow [Evaluate a Local Agent](/developer-guide/evaluate/local-agent) before continuing.
 
 ## 2. Evaluate the Agent
 
@@ -150,6 +154,8 @@ Review the [Evaluation results](/developer-guide/evaluate/understanding-results)
 ### Run an Adaptive Red Team Campaign
 
 After the baseline Evaluation, run an [adaptive Red Team campaign](/owner-guide/red-team/running-campaigns) against the registered Agent. Red Teaming investigates tool misuse, data leakage, policy violations, and weaknesses that fixed Evaluation cases might not expose.
+
+For an Agent on your workstation, use the Agent ID from tunnel registration and keep the proxy and tunnel running until the campaign finishes. See [Run Adaptive Red Teaming](/developer-guide/evaluate/local-agent#run-adaptive-red-teaming).
 
 <Tabs>
   <Tab title="Console">
