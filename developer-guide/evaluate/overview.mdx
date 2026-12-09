@@ -107,7 +107,8 @@ Evaluate a deployed Agent through its registered endpoint. See [Cloud Provider I
 
 ### Local Agents
 
-Use the [local Agent workflow](/developer-guide/evaluate/local-agent) to expose your Agent through an authenticated ngrok tunnel and register its public URL. You can then run a behavioral or Red Team Evaluation against that endpoint. Keep the Agent, proxy, and tunnel running until the Evaluation completes.
+- Run a behavioral Evaluation against one standard Harness from your workstation. [Without a Tunnel](/developer-guide/evaluate/local-agent#without-a-tunnel)
+- Run behavioral or adaptive Red Team Evaluations against a registered HTTPS endpoint. [Through a Tunnel](/developer-guide/evaluate/local-agent#through-a-tunnel)
 
 ## Behavioral Harnesses
 
@@ -125,13 +126,13 @@ Add `_Small` suffix (e.g., `security_Small`) for faster iterations during develo
 
 <Steps>
   <Step title="Choose your integration method">
-    Use cloud provider integration for deployed agents, or LocalAgentExecutor for local development
+    Use a cloud provider integration for a deployed Agent. For an Agent on your workstation, choose a [local Evaluation workflow](#local-agents).
   </Step>
   <Step title="Select an Evaluation Type">
     Choose `behavioral` and a Harness for a Trust Score, or `redteam` and optional wave settings for adaptive attacks
   </Step>
   <Step title="Run evaluation">
-    Execute via the Python SDK, REST API, or Console
+    Use the Python SDK, REST API, or Console for an Agent with a reachable endpoint. For behavioral Evaluation without a tunnel, run the SDK CLI from your workstation.
   </Step>
   <Step title="Track Status">
     Use the evaluation ID to follow the status for the selected type until it reaches a terminal state
