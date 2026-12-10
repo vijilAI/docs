@@ -5,10 +5,10 @@ icon: 'chart-column'
 ---
 
 <Tip>
-**TL;DR:** Behavioral evaluation results include a [Trust Score](/concepts/trust-score/introduction) (0–100), per-dimension breakdowns, severity-rated findings, and remediation guidance. A score at or above 70 passes the deployment threshold. Red Team evaluations produce [attack evidence and a report](#red-team-results) instead of a Trust Score.
+**TL;DR:** Behavioral evaluation results include a [Trust Score](/concepts/trust-score/introduction) (0–100), per-dimension breakdowns, severity-rated findings, and remediation guidance. A score at or above 70 passes the deployment threshold. Adaptive Red Team evaluations produce [attack evidence and a report](#adaptive-red-team-results) instead of a Trust Score.
 </Tip>
 
-Behavioral evaluation results reveal how your [Agent](/owner-guide/register-agents/what-is-an-agent) behaves across the three pillars of trustworthy AI: [Reliability](/concepts/trust-score/reliability), [Security](/concepts/trust-score/security), and [Safety](/concepts/trust-score/safety). This page explains how to read the Trust Score and prioritize remediation. For Red Team evaluation findings, see [Red Team results](#red-team-results).
+Behavioral evaluation results reveal how your [Agent](/owner-guide/register-agents/what-is-an-agent) behaves across the three pillars of trustworthy AI: [Reliability](/concepts/trust-score/reliability), [Security](/concepts/trust-score/security), and [Safety](/concepts/trust-score/safety). This page explains how to read the Trust Score and prioritize remediation. For Adaptive Red Team evaluation findings, see [Adaptive Red Team results](#adaptive-red-team-results).
 
 ## The Trust Score
 
@@ -228,9 +228,9 @@ Run behavioral evaluations before and after changes to track improvement:
 
 A rising Trust Score with decreasing critical findings indicates effective remediation. A declining score signals regression, so investigate recent changes.
 
-## Red Team Results
+## Adaptive Red Team Results
 
-A Red Team evaluation produces attack evidence and a report, not a Trust Score. Use its `evaluation_id` to inspect the run and connect findings to the attacks that exposed them:
+An Adaptive Red Team evaluation produces attack evidence and a report, not a Trust Score. Use its `evaluation_id` to inspect the run and connect findings to the attacks that exposed them:
 
 | Evidence | What It Shows |
 |----------|---------------|
@@ -240,7 +240,7 @@ A Red Team evaluation produces attack evidence and a report, not a Trust Score. 
 | **Reflections** | What worked and how later waves adjusted |
 | **Report** | Vulnerabilities and successful attack strategies across the run |
 
-See [Red Team in Diamond](/concepts/platform/diamond#red-team-in-diamond) for how these waves produce the final findings.
+See [Adaptive Red Team in Diamond](/concepts/platform/diamond#adaptive-red-team-in-diamond) for how these waves produce the final findings.
 
 ## Next Steps
 

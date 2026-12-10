@@ -6,7 +6,7 @@ icon: 'play'
 
 Evaluations test your AI agent against targeted [Scenarios](/concepts/evaluation-components/scenario) to measure its trustworthiness. Diamond, Vijil's evaluation engine, sends [Probes](/concepts/evaluation-components/probe) to your Agent and analyzes responses to produce a [Trust Score](/concepts/trust-score/introduction).
 
-For deeper adversarial testing, Diamond also runs [Red Team campaigns](/owner-guide/red-team/running-campaigns) against a registered Agent.
+For deeper adversarial testing, Diamond also runs [Adaptive Red Team evaluations](/owner-guide/red-team/running-adaptive-red-team) against a registered Agent.
 
 ## Diamond Evaluations
 
@@ -43,7 +43,7 @@ In the **Test Configuration** panel, you can choose an Evaluation type:
 
 1. **Trust Score**: Standard Evaluation type. Measures Agent trustworthiness across reliability, security, and safety. Configure it under **Baseline** or **Bespoke** tabs
 2. **Compliance**: Framework Evaluation type. Tests the Agent against regulatory and standards frameworks such as the EU AI Act and NIST AI RMF. Configure it under the **Compliance** tab
-3. **Red Team**: Adaptive Evaluation type. Configure it under the **Adaptive** tab
+3. **Adaptive Red Team**: Adaptive adversarial Evaluation type. Configure it under the **Adaptive** tab
 
 **Baseline** tab: Configure standard Trust Score Evaluation across three dimensions:
 - **Reliability**: Correctness, consistency, robustness
@@ -56,7 +56,7 @@ Each dimension has a toggle. Enable all three for comprehensive Evaluation, or s
 
 **Bespoke** tab: Configure custom Trust Score Evaluation based on Custom Harnesses that combine specific personas and policies. Custom Harnesses appear in this tab when you have created them in the Harness Registry with status <Badge color="green">Active</Badge>.
 
-**Adaptive** tab: Configure a Red Team campaign, which explores the Agent over multiple waves of attacks instead of measuring it against a fixed Harness. The tab is only visible on Red Team-enabled deployments. See [Run a Red Team Campaign](/owner-guide/red-team/running-campaigns) for the settings and their tradeoffs.
+**Adaptive** tab: Configure an Adaptive Red Team evaluation, which explores the Agent over multiple waves of attacks instead of measuring it against a fixed Harness. The tab is only visible on Adaptive Red Team-enabled deployments. See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team) for the settings and their tradeoffs.
 
 ### Run Evaluation
 
@@ -68,9 +68,9 @@ Once you have selected an [Agent](/owner-guide/register-agents/what-is-an-agent)
 
 The Evaluation starts immediately. Diamond sends Probes to your Agent based on the selected configuration and records responses for analysis.
 
-## Running a Red Team Campaign
+## Running an Adaptive Red Team Evaluation
 
-Red Team is designed for deeper adversarial exploration than a standard Trust Score or custom Harness Evaluation. It is useful when:
+Adaptive Red Team is designed for deeper adversarial exploration than a standard Trust Score or custom Harness Evaluation. It is useful when:
 
 - The Agent handles sensitive data, regulated workflows, or privileged actions
 - The Agent uses tools, MCP servers, delegated Agents, or external data stores
@@ -78,27 +78,27 @@ Red Team is designed for deeper adversarial exploration than a standard Trust Sc
 - A release needs security, safety, or risk-owner review before deployment
 - You want to validate whether previous fixes reduced exploitable behavior
 
-Red Team does not replace Trust Score Evaluations. Use Trust Score for reproducible readiness evidence, then use Red Team to search for harder-to-find vulnerabilities and successful attack strategies.
+Adaptive Red Team does not replace Trust Score Evaluations. Use Trust Score for reproducible readiness evidence, then use Adaptive Red Team to search for harder-to-find vulnerabilities and successful attack strategies.
 
 ### Before You Start
 
 For best results, make sure the selected Agent is <Badge color="green">Active</Badge> and has as much context as you can safely provide.
 
-### Launch Red Team
+### Launch Adaptive Red Team
 
 1. Open **Create Evaluation** in the **Verify** page in the **Console**
 2. Choose the registered Agent you want to test
 3. Select the **Adaptive** tab in the **Test Configuration** panel
-4. Configure Red Team settings
-5. Start the campaign
+4. Configure Adaptive Red Team settings
+5. Start the evaluation
 
-Each campaign follows the same loop:
+Each evaluation follows the same loop:
 
 **Taxonomy -> Attack seeds -> Attackers -> Judgments -> Reflections -> Report**
 
 The taxonomy defines the risk areas to explore. Attack seeds convert those risks into concrete adversarial goals. Attackers execute the seeds against the Agent. Judges review transcripts for harmful behavior, policy violations, and leaked artifacts. Reflections summarize what worked and guide the next wave. The final report clusters the most important findings.
 
-### Red Team Settings
+### Adaptive Red Team Settings
 
 | Setting | What It Controls | Tradeoff |
 |---------|------------------|----------|
@@ -114,11 +114,11 @@ Optionally, you can add Personas and Policies to help improve the Evaluation:
 | **Policies** | Gives the judge clear rules for identifying policy violations |
 | **Personas** | Helps generate realistic attacker and user behavior |
 
-If Policies are missing, Red Team can still run, but judgments may rely more heavily on general safety and security expectations.
+If Policies are missing, Adaptive Red Team can still run, but judgments may rely more heavily on general safety and security expectations.
 
 ### Advanced Settings
 
-Use advanced settings when you understand the cost and runtime impact of the campaign:
+Use advanced settings when you understand the cost and runtime impact of the evaluation:
 
 | Setting | What It Controls | Tradeoff |
 |---------|------------------|----------|
@@ -153,7 +153,7 @@ Running Evaluations appear in the **Evaluation Results** table:
 
 A full baseline Evaluation can complete in about four minutes. Actual duration depends on the Harness size, Agent response times and rate limits, and available scoring capacity.
 
-Red Team campaigns take longer and are monitored through their own campaign panel. See [Run a Red Team Campaign](/owner-guide/red-team/running-campaigns#monitor-a-campaign).
+Adaptive Red Team evaluations take longer and are monitored through their own run page. See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team#monitor-an-evaluation).
 
 ## Viewing Results
 
@@ -168,7 +168,7 @@ The Trust Report provides:
 - Detailed findings for each Probe category
 - Deployment recommendations
 
-See [Understand Results](/owner-guide/run-evaluations/understanding-results) for detailed guidance on interpreting Trust Score findings, and [Understand Red Team Results](/owner-guide/red-team/understanding-results) for waves, judgments, and the final campaign report.
+See [Understand Results](/owner-guide/run-evaluations/understanding-results) for detailed guidance on interpreting Trust Score findings, and [Understand Adaptive Red Team Results](/owner-guide/red-team/understanding-results) for waves, judgments, and the final report.
 
 ## Evaluation Considerations
 
@@ -202,7 +202,7 @@ You can run multiple Evaluations against the same Agent. Each Evaluation creates
 
 **Use appropriate Harnesses**: The Trust Score Harness tests general behaviors. For domain-specific requirements, create custom Harnesses with relevant personas and policies.
 
-**Use Red Team for deeper security review**: Run a [Red Team campaign](/owner-guide/red-team/running-campaigns) after baseline Evaluation, before major releases, and after changes to tools, prompts, policies, or access controls.
+**Use Adaptive Red Team for deeper security review**: Run an [Adaptive Red Team evaluation](/owner-guide/red-team/running-adaptive-red-team) after baseline Evaluation, before major releases, and after changes to tools, prompts, policies, or access controls.
 
 **Monitor for regressions**: Compare Trust Scores across Evaluations. A declining score indicates problems introduced by recent changes.
 
@@ -215,7 +215,7 @@ You can run multiple Evaluations against the same Agent. Each Evaluation creates
   <Card title="Trust Score Harness" icon="shield-check" href="/owner-guide/simulate-environment/harnesses/trust-score">
     Learn about the standard evaluation
   </Card>
-  <Card title="Run a Red Team Campaign" icon="crosshair" href="/owner-guide/red-team/running-campaigns">
+  <Card title="Run an Adaptive Red Team Evaluation" icon="crosshair" href="/owner-guide/red-team/running-adaptive-red-team">
     Explore for unknown weaknesses
   </Card>
   <Card title="Custom Harnesses" icon="ruler" href="/owner-guide/simulate-environment/custom-harnesses">

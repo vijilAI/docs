@@ -74,7 +74,7 @@ The other commands call the Console through `vijil-mcp`. Connect in one of two w
     Run `/vijil inspect`. Claude Code reads the system prompt, tool grants, Agent loop, configuration, and output handling. It reports a score for each [dimension](/concepts/trust-score/introduction), a **PASS**, **REVISE**, or **BLOCK** verdict, and findings rated **Critical**, **Important**, or **Minor**. Each finding cites a `file:line`.
   </Step>
   <Step title="Evaluate Behavior">
-    Run `/vijil evaluate`. The Evaluation runs in three tiers: a baseline Trust Score, a Harness tailored to the Agent, and an adaptive Red Team campaign. Results from the source review and the Evaluation appear in one report.
+    Run `/vijil evaluate`. The Evaluation runs in three tiers: a baseline Trust Score, a Harness tailored to the Agent, and an Adaptive Red Team evaluation. Results from the source review and the Evaluation appear in one report.
 
     The Agent does not need to be registered. If it is not, Claude Code asks for the endpoint to test.
   </Step>

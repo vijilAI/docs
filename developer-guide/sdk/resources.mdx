@@ -6,12 +6,12 @@ icon: 'database'
 
 Resource accessors are attributes on the `Vijil` client. While [lifecycle methods](/developer-guide/sdk/lifecycle-methods) coordinate complete workflows, resources let you start an operation without waiting, retrieve individual records, or use operations that do not have a lifecycle shortcut.
 
-Standard `list()` methods return a [`Page[T]`](/developer-guide/sdk/models-errors/#paget); iterate `page.items` for the results. Red Team artifact methods return their own typed responses.
+Standard `list()` methods return a [`Page[T]`](/developer-guide/sdk/models-errors/#paget); iterate `page.items` for the results. Adaptive Red Team artifact methods return their own typed responses.
 
 | Accessor | Methods |
 |----------|---------|
 | `client.agents` | `list`, `show`, `create`, `update`, `delete` |
-| `client.evaluations` | `list`, `show`, `create`, `poll_status`, `responses`, `delete`, and Red Team reads below |
+| `client.evaluations` | `list`, `show`, `create`, `poll_status`, `responses`, `delete`, and Adaptive Red Team reads below |
 | `client.harnesses` | `list`, `show`, `create`, `delete` |
 | `client.scores` | `show`, `history` |
 | `client.reports` | `list`, `show`, `download` |
@@ -59,7 +59,7 @@ evaluation_id = redteam.id
 status = client.evaluations.redteam_status(evaluation_id)
 ```
 
-Red Team creation returns an `Evaluation` with an ID. Use that `evaluation_id` for all Red Team status, artifact, and report reads. `poll_status()` is for behavioral evaluations; use `redteam_status()` for Red Team. Red Team does not accept `baseline`, Harness, or `sample_size` settings.
+Adaptive Red Team creation returns an `Evaluation` with an ID. Use that `evaluation_id` for all Adaptive Red Team status, artifact, and report reads. `poll_status()` is for behavioral evaluations; use `redteam_status()` for Adaptive Red Team. Adaptive Red Team does not accept `baseline`, Harness, or `sample_size` settings.
 
 ### Prompt-Level Behavioral Responses
 
@@ -93,9 +93,9 @@ The method returns a [`Page[EvaluationResponse]`](/developer-guide/sdk/models-er
 | `limit` | Rows to return, from 1 to 500; defaults to 50 |
 | `offset` | Matching rows to skip; defaults to 0 |
 
-`failed` means that the parent Probe scored below the evaluation's pass threshold. It does not describe an individual Detector result. Call `responses()` after the Console saves the evaluation results. The method is not available for Red Team evaluations; use the Red Team artifact methods instead.
+`failed` means that the parent Probe scored below the evaluation's pass threshold. It does not describe an individual Detector result. Call `responses()` after the Console saves the evaluation results. The method is not available for Adaptive Red Team evaluations; use the Adaptive Red Team artifact methods instead.
 
-### Red Team Status, Artifacts, and Reports
+### Adaptive Red Team Status, Artifacts, and Reports
 
 All methods below take an `evaluation_id` and an optional `team_id`.
 
@@ -182,7 +182,7 @@ rows = score.summarize(results=results, scale=100)
 
 ## `client.reports`
 
-List, fetch, and download Trust Reports. `download()` returns PDF bytes. For a Red Team report, use `client.evaluations.redteam_report()`, `redteam_report_markdown()`, or `redteam_report_pdf()`.
+List, fetch, and download Trust Reports. `download()` returns PDF bytes. For an Adaptive Red Team report, use `client.evaluations.redteam_report()`, `redteam_report_markdown()`, or `redteam_report_pdf()`.
 
 ```python
 page = client.reports.list(agent_id="optional-agent-id")

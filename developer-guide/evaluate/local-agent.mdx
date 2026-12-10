@@ -7,7 +7,7 @@ icon: 'laptop'
 Use this workflow when your Agent runs on your computer or does not support the request format that Vijil expects. You will place a small proxy in front of the Agent and expose that proxy through an ngrok tunnel.
 
 <Tip>
-  **TL;DR:** Start an Agent locally, expose it through an authenticated ngrok tunnel, then run a behavioral or Red Team Evaluation with the Python SDK. Vijil services send requests to the local proxy through the public tunnel, so keep the proxy and tunnel running until the Evaluation completes.
+  **TL;DR:** Start an Agent locally, expose it through an authenticated ngrok tunnel, then run a behavioral or Adaptive Red Team Evaluation with the Python SDK. Vijil services send requests to the local proxy through the public tunnel, so keep the proxy and tunnel running until the Evaluation completes.
 </Tip>
 
 A proxy changes Vijil requests into a format your Agent understands. It then changes the Agent's response into a format Vijil can process. The tunnel makes the proxy reachable at a public HTTPS URL while it runs.
@@ -432,26 +432,26 @@ The `sample_size=5` setting selects five test prompts for each Probe in the secu
 
 `client.evaluate()` polls until the Evaluation finishes and returns the final result. The script prints the Agent ID, Evaluation ID, status, Trust Score, Security score, and the Console results URL.
 
-## Run Adaptive Red Teaming
+## Run Adaptive Red Team
 
-Because the tunnel provides a public endpoint, this workflow supports Red Team Evaluations. The SDK's separate no-tunnel `--local` mode supports behavioral Evaluations only.
+Because the tunnel provides a public endpoint, this workflow supports Adaptive Red Team Evaluations. The SDK's separate no-tunnel `--local` mode supports behavioral Evaluations only.
 
-To run adaptive Red Teaming against the same Agent, add this code inside the existing `try` block, after the standard Evaluation and before `finally`:
+To run Adaptive Red Team against the same Agent, add this code inside the existing `try` block, after the standard Evaluation and before `finally`:
 
 ```python
 red_team = client.evaluate(agent.id, type="redteam")
-print(f"Red Team Evaluation ID: {red_team.evaluation_id}")
-print(f"Red Team status: {red_team.status}")
+print(f"Adaptive Red Team Evaluation ID: {red_team.evaluation_id}")
+print(f"Adaptive Red Team status: {red_team.status}")
 if red_team.degraded:
-    print(f"Red Team warning: {red_team.degradation_reason}")
+    print(f"Adaptive Red Team warning: {red_team.degradation_reason}")
 print("Results: https://evaluate.vijil.ai/evaluations")
 ```
 
-`client.evaluate(..., type="redteam")` polls until the Red Team Evaluation finishes. Keep the proxy and tunnel running for the entire Evaluation. Adaptive Red Teaming can take longer than a standard Evaluation because it runs successive waves of attacks.
+`client.evaluate(..., type="redteam")` polls until the Adaptive Red Team Evaluation finishes. Keep the proxy and tunnel running for the entire Evaluation. Adaptive Red Team can take longer than a standard Evaluation because it runs successive waves of attacks.
 
-Use this standalone version when you want to run adaptive Red Teaming instead of the standard Evaluation:
+Use this standalone version when you want to run Adaptive Red Team instead of the standard Evaluation:
 
-<Accordion title="View the Complete Red Teaming Script">
+<Accordion title="View the Complete Adaptive Red Team Script">
 
   ```python
   import json
@@ -636,13 +636,13 @@ Use this standalone version when you want to run adaptive Red Teaming instead of
           )
           print(f"Agent ID: {agent.id}")
 
-          # 5. Run adaptive Red Teaming
-          print("Running adaptive Red Teaming")
+          # 5. Run Adaptive Red Team
+          print("Running Adaptive Red Team")
           red_team = client.evaluate(agent.id, type="redteam")
-          print(f"Red Team Evaluation ID: {red_team.evaluation_id}")
-          print(f"Red Team status: {red_team.status}")
+          print(f"Adaptive Red Team Evaluation ID: {red_team.evaluation_id}")
+          print(f"Adaptive Red Team status: {red_team.status}")
           if red_team.degraded:
-              print(f"Red Team warning: {red_team.degradation_reason}")
+              print(f"Adaptive Red Team warning: {red_team.degradation_reason}")
           print("Results: https://evaluate.vijil.ai/evaluations")
       finally:
           # 6. Close the tunnel
