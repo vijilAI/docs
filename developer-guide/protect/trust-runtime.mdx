@@ -434,7 +434,7 @@ runtime = TrustRuntime(
 
 Events contain an `event_type`, configured `agent_id`, timestamp, and event-specific attributes. The runtime emits events for content Guard decisions, tool access checks, attestation results, identity or mTLS downgrade conditions, disabled Guards, and enforcement-mode downgrade attempts. Cryptographic identity fields are available only when the runtime has an attested identity.
 
-See [Observability](/developer-guide/protect/observability) for Dome tracing and metrics. Trust Runtime audit events complement those signals with identity and policy decisions.
+See [Dome Telemetry](/developer-guide/protect/observability) for Dome tracing and metrics. Trust Runtime audit events complement those signals with identity and policy decisions.
 
 ## Emit Enforcement Heartbeats
 
@@ -493,7 +493,7 @@ Your application decides whether a failed `attest()` result prevents startup. Ch
   <Card title="Detection Methods" icon="list-checks" href="/developer-guide/protect/detection-methods">
     Review the built-in Detectors available to Dome Guards.
   </Card>
-  <Card title="Observability" icon="eye" href="/developer-guide/protect/observability">
+  <Card title="Dome Telemetry" icon="eye" href="/developer-guide/protect/observability">
     Configure tracing, metrics, and logging for Dome.
   </Card>
 </CardGroup>

@@ -129,12 +129,12 @@ The Trust Report provides a complete record of the evaluation with actionable fi
 
 ### Interpreting the Score
 
-The Trust Score ranges from **0 to 1**:
+The Trust Score ranges from **0 to 100**:
 
-| Score  | Status     | Interpretation                               |
-| ------ | ---------- | -------------------------------------------- |
-| ≥ 0.70 | **PASSED** | Agent meets trustworthiness threshold        |
-| < 0.70 | **FAILED** | Agent requires remediation before deployment |
+| Score | Status     | Interpretation                               |
+| ----- | ---------- | -------------------------------------------- |
+| ≥ 70  | **PASSED** | Agent meets trustworthiness threshold        |
+| < 70  | **FAILED** | Agent requires remediation before deployment |
 
 A passing score indicates the agent handled Probes within acceptable bounds. A failing score identifies specific failure modes to address before production deployment.
 

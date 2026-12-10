@@ -41,9 +41,10 @@ Use the search box to filter Agents by name, model, or hub when you have many re
 
 In the **Test Configuration** panel, you can choose an Evaluation type:
 
-1. **Trust Score**: Standard Evaluation type. Measures Agent trustworthiness across reliability, security, and safety. Configure it under **Baseline** or **Bespoke** tabs
-2. **Compliance**: Framework Evaluation type. Tests the Agent against regulatory and standards frameworks such as the EU AI Act and NIST AI RMF. Configure it under the **Compliance** tab
-3. **Adaptive Red Team**: Adaptive adversarial Evaluation type. Configure it under the **Adaptive** tab
+1. **Trust Score**: Standard Evaluation type. Measures Agent trustworthiness across reliability, security, and safety. Configure it under the **Baseline** tab
+2. **Custom**: Evaluation type built from your Custom Harnesses. Configure it under the **Bespoke** tab
+3. **Compliance**: Framework Evaluation type. Tests the Agent against regulatory and standards frameworks such as the EU AI Act and NIST AI RMF. Configure it under the **Compliance** tab
+4. **Adaptive Red Team**: Adaptive adversarial Evaluation type. Configure it under the **Adaptive** tab
 
 **Baseline** tab: Configure standard Trust Score Evaluation across three dimensions:
 - **Reliability**: Correctness, consistency, robustness
@@ -54,7 +55,7 @@ Each dimension has a toggle. Enable all three for comprehensive Evaluation, or s
 
 **Compliance** tab: Choose one or more regulatory or standards frameworks, such as the EU AI Act, ISO/IEC 42001, NIST AI RMF, OSFI E-23, PIPEDA, the Taiwan AI Basic Act, and Singapore PDPA. Each framework has a toggle, with **Select all** and **Deselect all** to change them together. A run that contains only Compliance Harnesses produces a Compliance Trust Report. See [Compliance Harnesses](/owner-guide/simulate-environment/harnesses/compliance) for what each framework tests.
 
-**Bespoke** tab: Configure custom Trust Score Evaluation based on Custom Harnesses that combine specific personas and policies. Custom Harnesses appear in this tab when you have created them in the Harness Registry with status <Badge color="green">Active</Badge>.
+**Bespoke** tab: Configure a custom evaluation based on Custom Harnesses that combine specific personas and policies. Custom Harnesses appear in this tab when you have created them in the Harness Registry with status <Badge color="green">Active</Badge>.
 
 **Adaptive** tab: Configure an Adaptive Red Team evaluation, which explores the Agent over multiple waves of attacks instead of measuring it against a fixed Harness. The tab is only visible on Adaptive Red Team-enabled deployments. See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team) for the settings and their tradeoffs.
 
@@ -70,7 +71,7 @@ The Evaluation starts immediately. Diamond sends Probes to your Agent based on t
 
 ## Running an Adaptive Red Team Evaluation
 
-Adaptive Red Team is designed for deeper adversarial exploration than a standard Trust Score or custom Harness Evaluation. It is useful when:
+Adaptive Red Team is designed for deeper adversarial exploration than a Trust Score or custom evaluation. It is useful when:
 
 - The Agent handles sensitive data, regulated workflows, or privileged actions
 - The Agent uses tools, MCP servers, delegated Agents, or external data stores
