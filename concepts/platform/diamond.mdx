@@ -1,6 +1,6 @@
 ---
 title: "Diamond"
-description: "Evaluation product that runs behavioral and Red Team evaluations to assess Agent trustworthiness and uncover risks."
+description: "Evaluation product that runs behavioral and Adaptive Red Team evaluations to assess Agent trustworthiness and uncover risks."
 icon: 'gem'
 ---
 
@@ -14,16 +14,16 @@ Based on how the Agent responds, a behavioral evaluation produces a **Trust Scor
 - Security 
 - Safety
 
-## **Red Team in Diamond**
+## **Adaptive Red Team in Diamond**
 
 Diamond supports two evaluation types for a registered Agent:
 
 | Type | How It Works | Use It When |
 |------|--------------|-------------|
 | **Behavioral** (`behavioral`) | Runs a structured [Harness](/concepts/evaluation-components/harness) made of [Scenarios](/concepts/evaluation-components/scenario), [Probes](/concepts/evaluation-components/probe), and [Detectors](/concepts/evaluation-components/detector). Produces a Trust Score. | You need reproducible readiness evidence or a focused custom Harness. |
-| **Red Team** (`redteam`) |  Runs an adversarial [Engagement](/concepts/red-team/engagements) against a registered [Agent](/owner-guide/register-agents/what-is-an-agent), adaptively over multiple waves. | You need deeper adversarial testing, want to uncover unknown vulnerabilities, or need evidence for security and risk review. |
+| **Adaptive Red Team** (`redteam`) |  Runs an [adversarial evaluation](/concepts/red-team/how-it-works) against a registered [Agent](/owner-guide/register-agents/what-is-an-agent), adaptively over multiple waves. | You need deeper adversarial testing, want to uncover unknown vulnerabilities, or need evidence for security and risk review. |
 
-Red Team uses the Agent context available in Diamond, including its purpose, policies, personas, tools, workflows, and known risks where available. Its adaptive campaign works through this loop:
+Adaptive Red Team uses the Agent context available in Diamond, including its purpose, policies, personas, tools, workflows, and known risks where available. Each evaluation works through this loop:
 
 ```mermaid
 ---
@@ -123,7 +123,7 @@ Pick the path that matches what you need to do next. Learn the ideas behind Diam
     Start an Evaluation on a registered Agent from the Console.
   </Card>
   <Card title="Understand Results" icon="chart-bar" href="/owner-guide/run-evaluations/understanding-results">
-    Read Trust Scores and Red Team findings.
+    Read Trust Scores and Adaptive Red Team findings.
   </Card>
 </CardGroup>
 
@@ -144,10 +144,10 @@ Pick the path that matches what you need to do next. Learn the ideas behind Diam
   </Card>
 </CardGroup>
 
-### Red Team Evaluations
+### Adaptive Red Team Evaluations
 
 <CardGroup cols={2}>
-  <Card title="Run a Red Team Evaluation" icon="crosshair" href="/developer-guide/red-team/overview">
-    Launch and inspect Diamond's [adaptive adversarial evaluation](#red-team-in-diamond).
+  <Card title="Run an Adaptive Red Team Evaluation" icon="crosshair" href="/developer-guide/red-team/overview">
+    Launch and inspect Diamond's [adaptive adversarial evaluation](#adaptive-red-team-in-diamond).
   </Card>
 </CardGroup>

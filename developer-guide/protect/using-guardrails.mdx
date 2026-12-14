@@ -220,7 +220,7 @@ With `Dome(enforce=True)`, the default policy is `fail_closed`, so Dome blocks t
 2. Start in shadow mode, `Dome(config, enforce=False)`, and review `triggered_methods` before you enforce.
 3. Log `errored_methods` so Detector outages stay visible.
 4. Enable parallel execution for latency-sensitive paths, and keep early exit on unless you need full traces.
-5. Instrument Dome so blocks and latency are measurable. See [Observability](/developer-guide/protect/observability).
+5. Instrument Dome so blocks and latency are measurable. See [Dome Telemetry](/developer-guide/protect/observability).
 
 <Card title="Work in Progress" icon="pickaxe" badge="Private preview">
   The programmatic protection capabilities and Dome integrations are currently in private preview and subject to change.
@@ -238,7 +238,7 @@ With `Dome(enforce=True)`, the default policy is `fail_closed`, so Dome blocks t
   <Card title="Framework Integrations" icon="plug" href="/developer-guide/protect/integrations/adk">
     Wire Dome into your Agent framework
   </Card>
-  <Card title="Observability" icon="eye" href="/developer-guide/protect/observability">
+  <Card title="Dome Telemetry" icon="eye" href="/developer-guide/protect/observability">
     OpenTelemetry integration
   </Card>
 </CardGroup>

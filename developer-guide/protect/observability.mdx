@@ -1,5 +1,5 @@
 ---
-title: 'Observability'
+title: 'Dome Telemetry'
 description: 'Track Dome Guardrails and Controls with OpenTelemetry, tracing, and logging.'
 icon: 'activity'
 ---
@@ -42,7 +42,7 @@ Keep the following in mind:
 - **Other backends:** pass your own exporters through `span_exporters`, `metric_exporters`, or `log_exporters` to send the same telemetry elsewhere. Set `send_to_console=False` to skip the Console.
 - **Your own OpenTelemetry setup:** Dome telemetry does not change your application's OpenTelemetry configuration. Do not also call `instrument_dome()` or `instrument_vijil_dome()` on the same instance.
 
-See [Monitor Dome Metrics](/owner-guide/protect-in-production/observability) for more information on viewing these events in the Console.
+See [Monitor Dome Telemetry](/owner-guide/protect-in-production/observability) for more information on viewing these events in the Console.
 
 ## Instrument Dome
 

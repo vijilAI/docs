@@ -8,7 +8,7 @@ Lifecycle methods are high-level workflows on the `Vijil` client. Each method ma
 
 | Method | What It Does | Returns |
 |--------|--------------|---------|
-| `client.evaluate()` | Run a behavioral or red-team Evaluation | `Evaluation \| RedteamStatusResponse` |
+| `client.evaluate()` | Run a behavioral or Adaptive Red Team Evaluation | `Evaluation \| RedteamStatusResponse` |
 | `client.adapt()` | Improve an Agent through corrective evolution | `Job` |
 | `client.protect()` | Configure Dome runtime Guardrails | `DomeConfig` |
 | `client.discover()` | Find Agents in GitHub repositories or cloud infrastructure | `Page[DiscoveredAgent]` |
@@ -39,13 +39,13 @@ print(evaluation.dimensions)
 | `harness_id` | `str \| None` | `None` | Run a specific [Harness](/concepts/evaluation-components/harness) instead of the baseline |
 | `sample_size` | `int \| None` | `None` | Number of Probes to run per Harness; must be at least `1` |
 | `type` | `str` | `"behavioral"` | Evaluation type: `"behavioral"` or `"redteam"` |
-| `redteam` | `Mapping[str, Any] \| None` | `None` | Red-team configuration overrides, such as `max_waves` or `advanced` |
+| `redteam` | `Mapping[str, Any] \| None` | `None` | Adaptive Red Team configuration overrides, such as `max_waves` or `advanced` |
 | `_poll_interval` | `float` | `5.0` | Seconds between status checks |
 | `on_poll` | `Callable \| None` | `None` | Callback invoked with the current state after each status check |
 
 For a behavioral Evaluation, pass either `baseline=True` or `harness_id`, not both. To start a behavioral Evaluation without waiting, use `client.evaluations.create()` and poll the Evaluation resource yourself. See [Run Evaluations](/developer-guide/evaluate/running-evaluations) for the lower-level workflow.
 
-### Run a Red-Team Evaluation
+### Run an Adaptive Red Team Evaluation
 
 Set `type="redteam"` to challenge an Agent with adaptive adversarial waves. This replaces the removed `client.test()` workflow.
 

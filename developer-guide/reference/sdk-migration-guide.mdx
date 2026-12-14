@@ -18,7 +18,7 @@ Key changes:
 - Authentication moved from a username and token flow against `/tokens/verify` to bearer API keys.
 - The current CLI replaces generic CRUD commands such as `vijil create`, `vijil list`, and `vijil describe` with workflow verbs and resource commands.
 - The current SDK includes generated models for stronger type checking and IDE completion.
-- Red Team now runs as a Diamond evaluation, alongside behavioral evaluations, and uses an evaluation ID for status and results.
+- Adaptive Red Team now runs as a Diamond evaluation, alongside behavioral evaluations, and uses an evaluation ID for status and results.
 
 ## Install
 
@@ -74,22 +74,22 @@ The current CLI splits those commands into:
 | `vijil describe <X>` | `vijil <resource> describe <id>` | Uses the same resource set as `list` |
 | `vijil delete <X>` | `vijil <resource> delete <id>` | Uses the same resource set as `list` |
 | `vijil download <X>` | `vijil reports download <id>` | Reports are the only downloadable artifact today |
-| `vijil start <X>` | Porcelain verbs such as `vijil evaluate` | Start a behavioral evaluation by default, or add `--type redteam` for Red Team |
+| `vijil start <X>` | Porcelain verbs such as `vijil evaluate` | Start a behavioral evaluation by default, or add `--type redteam` for Adaptive Red Team |
 | `vijil stop <X>` | `vijil jobs cancel <id>` | Job cancellation is a plumbing command |
 
-## Former Red Team Workflow
+## Former Adaptive Red Team Workflow
 
-If you used the former standalone Red Team workflow, create a Red Team evaluation instead. The evaluation ID identifies the run and its results across the SDK, CLI, and REST API.
+If you used the former standalone Adaptive Red Team workflow, create an Adaptive Red Team evaluation instead. The evaluation ID identifies the run and its results across the SDK, CLI, and REST API.
 
 | Former workflow | Current interface |
 | --- | --- |
-| Start a standalone Red Team run | `client.evaluate(agent_id="...", type="redteam")` or `vijil evaluate <agent> --type redteam` |
+| Start a standalone Adaptive Red Team run | `client.evaluate(agent_id="...", type="redteam")` or `vijil evaluate <agent> --type redteam` |
 | Create a run without waiting | `client.evaluations.create(agent_id="...", type="redteam")` or `vijil evaluate <agent> --type redteam --no-wait` |
 | Create a run through REST | `POST /v1/evaluations/` with `type: "redteam"` |
 | Check progress and results | `client.evaluations.redteam_status(evaluation_id)`, `vijil evaluations redteam-status <evaluation-id>`, or `/v1/evaluations/{evaluation_id}/redteam/*` |
 | Retrieve the report | `client.evaluations.redteam_report(evaluation_id)` or `vijil evaluations redteam-report <evaluation-id>` |
 
-Red Team evaluations do not use `baseline`, Harness, `sample_size`, or local mode settings.
+Adaptive Red Team evaluations do not use `baseline`, Harness, `sample_size`, or local mode settings.
 
 See the [SDK evaluation resources](/developer-guide/sdk/resources) for the status, artifact, and report methods.
 

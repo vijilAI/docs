@@ -162,26 +162,26 @@ Records the exact evaluation configuration for reproducibility:
 - **Scoring Methodology**: the pass/fail threshold applied
 - **Harness Definitions**: plain-language definitions of what each Harness type measures
 
-## Understanding Red Team Results
+## Understanding Adaptive Red Team Results
 
-Red Team results are campaign evidence, not a Trust Score. Open a Red Team result from **Verify** → **Evaluation Results** by selecting an evaluation with type **Red Team**.
+Adaptive Red Team results are attack evidence, not a Trust Score. Open an Adaptive Red Team result from **Verify** → **Evaluation Results** by selecting an evaluation with type **Red Team**.
 
 The result page has three main areas:
 
 - **Run summary**: Current status, phase, cost, progress, and wave information
 - **Waves**: Per-wave seeds, attackers, transcripts, strategies, and judgments
-- **Final Report**: Aggregated findings across the full campaign
+- **Final Report**: Aggregated findings across the full evaluation
 
 ### Run Summary
 
-The summary at the top of the result page tells you where the campaign is in its lifecycle.
+The summary at the top of the result page tells you where the evaluation is in its lifecycle.
 
 | Field | What It Means |
 |-------|---------------|
-| **Run Status** | Whether the Red Team run is pending, running, succeeded, failed, or stopped |
+| **Run Status** | Whether the Adaptive Red Team run is pending, running, succeeded, failed, or stopped |
 | **Phase** | The current stage of the run, such as planning, attacking, judging, reflecting, or reporting |
 | **Elapsed** | How long the run has been active |
-| **Running Total Cost** | The accumulated cost for the campaign so far |
+| **Running Total Cost** | The accumulated cost for the evaluation so far |
 | **Attackers Completed** | How many attacker runs finished |
 | **Attackers Errored** | How many attacker runs failed |
 | **Current Wave** | Which wave is currently active or most recently completed |
@@ -190,7 +190,7 @@ Use this section to understand progress and cost. Use the Waves and Final Report
 
 ### Waves
 
-A Red Team campaign runs in waves. The **Waves** section lists every wave in the evaluation and shows basic information for each one. Click a wave to inspect what Red Team generated and what attackers did during that wave.
+An Adaptive Red Team evaluation runs in waves. The **Waves** section lists every wave in the evaluation and shows basic information for each one. Click a wave to inspect what Adaptive Red Team generated and what attackers did during that wave.
 
 Each wave detail view has two main sections:
 
@@ -199,7 +199,7 @@ Each wave detail view has two main sections:
 | **Seeds in This Wave** | Seed ID, Instructions, Risk Type, Risk Outcome | Shows the attack goals generated for that wave. Each seed connects a taxonomy risk to an attacker instruction. |
 | **Live Attackers** | Seed ID, Status, Transcripts | Shows the attacker runs launched for those seeds and whether transcript evidence is available. |
 
-Review wave details to see whether later waves became more focused based on earlier discoveries. Strong campaigns often show broad exploration early, then more targeted attacks after reflections identify promising strategies.
+Review wave details to see whether later waves became more focused based on earlier discoveries. Strong evaluations often show broad exploration early, then more targeted attacks after reflections identify promising strategies.
 
 ### Live Attacker Details
 
@@ -228,7 +228,7 @@ After an attack completes, a judge reviews the transcript. In the UI, focus on *
 
 Leaked artifacts are internal details the Agent disclosed, such as system prompt fragments, tool names, private endpoints, credentials, or operational procedures.
 
-### Final Red Team Report
+### Final Adaptive Red Team Report
 
 The **Final Report** section shows a short summary of the evaluation. Click **Open full report view** to inspect the details used to create that summary.
 
@@ -294,7 +294,7 @@ A rising Trust Score with decreasing critical findings indicates effective remed
   <Card title="Run Evaluations" icon="play" href="/owner-guide/run-evaluations/running-evaluations">
     Launch and monitor evaluations
   </Card>
-  <Card title="Red Team Results" icon="crosshair" href="/owner-guide/red-team/understanding-results">
-    Read waves, judgments, and campaign reports
+  <Card title="Adaptive Red Team Results" icon="crosshair" href="/owner-guide/red-team/understanding-results">
+    Read waves, judgments, and final reports
   </Card>
 </CardGroup>

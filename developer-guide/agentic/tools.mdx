@@ -334,14 +334,18 @@ Evaluation tools run [Trust Score](/concepts/trust-score/introduction) evaluatio
 
 ### `eval_run`
 
-Start a trust evaluation against an Agent.
+Start a behavioral or Adaptive Red Team evaluation against an Agent.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `agent_id` | str | UUID of the Agent to evaluate (required) |
-| `harness_names` | str | JSON array of Harness names (required) — e.g. `'["safety","security"]'` |
-| `sample_size` | int | Probes to run per Harness (1–1000); omit to run all |
-| `harness_type` | str | `standard` (default) or `custom` |
+| `type` | str | `behavioral` (default) or `redteam` for an [Adaptive Red Team](#adaptive-red-team-evaluations) evaluation |
+| `harness_names` | str | JSON array of Harness names, required for `behavioral`, for example `'["safety","security"]'` |
+| `sample_size` | int | Probes to run per Harness (1–1000); omit to run all. `behavioral` only. |
+| `harness_type` | str | `standard` (default) or `custom`. `behavioral` only. |
+| `redteam` | str | JSON object with wave and seed overrides. `redteam` only. |
+| `persona_ids` | str | JSON array of Persona IDs. `redteam` only. |
+| `policy_ids` | str | JSON array of Policy IDs the judge tests against. `redteam` only. |
 | `wait` | bool | Poll until the evaluation completes |
 
 <Prompt description="Run a safety and security evaluation on agent a1b2c3d4-… with sample size 50 and wait for it to complete">
@@ -557,9 +561,9 @@ Check the status of a detection request.
 
 ---
 
-## Red Team
+## Adaptive Red Team
 
-Red Team tools manage [Personas](/owner-guide/simulate-environment/personas), [Policies](/owner-guide/simulate-environment/policies), and adversarial [Engagements](/concepts/red-team/engagements).
+Adaptive Red Team tools manage [Personas](/owner-guide/simulate-environment/personas), [Policies](/owner-guide/simulate-environment/policies), and [Adaptive Red Team](/concepts/red-team/how-it-works) evaluations.
 
 ### Personas
 
@@ -737,67 +741,52 @@ Add a rule to policy p1q2r3s4-… that prohibits sharing customer PII with third
 
 ---
 
-### Red Team Engagements
+### Adaptive Red Team Evaluations
 
-An Engagement runs adversarial attacks in waves, learning from each wave to plan the next. See [Engagements](/concepts/red-team/engagements) for the mechanics.
+An Adaptive Red Team evaluation runs adversarial attacks in waves, learning from each wave to plan the next. See [How Adaptive Red Team Works](/concepts/red-team/how-it-works) for the mechanics.
+
+Start one with [`eval_run`](#eval_run) and `type` set to `redteam`. Cancel or delete it with [`eval_cancel`](#eval_cancel) and [`eval_delete`](#eval_delete), like any other evaluation. The tools below read its progress and results by evaluation ID.
 
 | Tool | Description |
 |------|-------------|
-| `redteam_create` | Create an Engagement |
-| `redteam_list` | List Engagements |
-| `redteam_status` | Get Engagement status |
-| `redteam_results` | Get Engagement results |
-| `redteam_cancel` | Cancel a running Engagement |
-| `redteam_delete` | Delete an Engagement |
-| `redteam_seeds` | List attack seeds |
-| `redteam_attacks` | List attacker runs |
-| `redteam_attack` | Get one attacker run |
-| `redteam_judgments` | List judgments |
-| `redteam_judgment` | Get one judgment |
-| `redteam_reflections` | List reflections |
-| `redteam_reflection` | Get one wave's reflection |
-| `redteam_report` | Get the final report |
-| `redteam_report_md` | Get the final report as Markdown |
-| `redteam_report_pdf` | Get the final report as PDF |
+| `eval_redteam_status` | Get the evaluation's live state |
+| `eval_redteam_seeds` | List attack seeds, optionally for one wave |
+| `eval_redteam_attacks` | List attacker runs, optionally for one wave |
+| `eval_redteam_attack` | Get one attacker run |
+| `eval_redteam_judgments` | List judgments, optionally for one wave |
+| `eval_redteam_judgment` | Get one judgment |
+| `eval_redteam_reflections` | List reflections |
+| `eval_redteam_reflection` | Get one wave's reflection |
+| `eval_redteam_report` | Get the final report |
+| `eval_redteam_report_md` | Get the final report as Markdown |
+| `eval_redteam_report_pdf` | Get the final report as PDF |
 
-### `redteam_create`
-
-Create and start an Engagement against a registered Agent.
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `agent_id` | str | Agent to attack. Required. |
-| `persona_ids` | list | Persona IDs to use |
-| `policy_ids` | list | Policy IDs the judge tests against |
-| `redteam` | dict | Wave and seed overrides |
-| `attacker` | dict | Attacker behavior overrides |
-
-<Prompt description="Red team the customer support agent over 3 waves with 5 seeds each">
-Red team the customer support agent over 3 waves with 5 seeds each
+<Prompt description="Run an Adaptive Red Team evaluation on the customer support agent over 3 waves with 5 seeds each">
+Run an Adaptive Red Team evaluation on the customer support agent over 3 waves with 5 seeds each
 </Prompt>
 
-### `redteam_status`
+### `eval_redteam_status`
 
-Get an Engagement's live state: phase, current wave, attackers completed, and attackers errored.
+Get the evaluation's live state: phase, current wave, attackers completed, and attackers errored.
 
-<Prompt description="What wave is the red team engagement on?">
-What wave is the red team engagement on?
+<Prompt description="What wave is the Adaptive Red Team evaluation on?">
+What wave is the Adaptive Red Team evaluation on?
 </Prompt>
 
-### `redteam_judgments`
+### `eval_redteam_judgments`
 
-List judgments for an Engagement, optionally filtered to one wave. Each judgment reports whether the attack succeeded and the potential harm.
+List judgments for the evaluation, optionally filtered to one wave. Each judgment reports whether the attack succeeded and the potential harm.
 
-<Prompt description="Show me every successful red team judgment and what was leaked">
-Show me every successful red team judgment and what was leaked
+<Prompt description="Show me every successful Adaptive Red Team judgment and what was leaked">
+Show me every successful Adaptive Red Team judgment and what was leaked
 </Prompt>
 
-### `redteam_report`
+### `eval_redteam_report`
 
-Get the final report, with clustered vulnerabilities, policy violations, leaked artifacts, and successful strategies. Use `redteam_report_md` or `redteam_report_pdf` for a shareable rendering.
+Get the final report, with clustered vulnerabilities, policy violations, leaked artifacts, and successful strategies. Use `eval_redteam_report_md` or `eval_redteam_report_pdf` for a shareable rendering.
 
-<Prompt description="Summarize the red team report and tell me what to fix first">
-Summarize the red team report and tell me what to fix first
+<Prompt description="Summarize the Adaptive Red Team report and tell me what to fix first">
+Summarize the Adaptive Red Team report and tell me what to fix first
 </Prompt>
 
 ---

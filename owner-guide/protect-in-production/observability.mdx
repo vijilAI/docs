@@ -1,19 +1,19 @@
 ---
-title: 'Monitor Dome Metrics'
+title: 'Monitor Dome Telemetry'
 description: 'Monitor Dome Guardrail performance and Agent traffic.'
 icon: 'activity'
 ---
 
-Dome Metrics provides visibility into a protected [Agent](/owner-guide/register-agents/registering-agents), including [Guardrail](/concepts/defense/guardrail) activity, blocked traffic, errors, latency, and execution details. Use these metrics to investigate threats, tune protection, and understand Dome's effect on production traffic.
+Dome Telemetry provides visibility into a protected [Agent](/owner-guide/register-agents/registering-agents), including [Guardrail](/concepts/defense/guardrail) activity, blocked traffic, errors, latency, and execution details. Use these metrics to investigate threats, tune protection, and understand Dome's effect on production traffic.
 
-## Open Dome Metrics
+## Open Dome Telemetry
 
 Monitor Dome from the Agent whose production traffic you want to review:
 
 1. Open **Agents** in the Console sidebar.
 2. Select the Agent you want to monitor.
 3. In the Actions row, click **Monitor**.
-4. Review the Agent's **Dome Metrics**.
+4. Review the Agent's Dome Telemetry.
 
 <Note>
 [Dome](/owner-guide/protect-in-production/configuring-guardrails) must be configured for the Agent and sending telemetry before the dashboard can display production data.
@@ -51,8 +51,8 @@ The dashboard separates traffic by direction:
 
 | Chart | Traffic Direction |
 |-------|-------------------|
-| **Inbound** | External requests moving toward the Agent |
-| **Outbound** | Agent responses moving toward users |
+| **Input** | External requests moving toward the Agent |
+| **Output** | Agent responses moving toward users |
 
 Each chart compares blocked activity with total traffic. Red bars represent blocked requests or responses, while dark bars represent total traffic.
 
@@ -83,7 +83,7 @@ The **Logs & Traces** panel provides links to the detailed observability tools a
 - **Guard Execution Logs** provides operational output from Guard executions.
 - **Trace Explorer** provides request-level traces across Guardrails, Guards, and Detectors.
 
-Follow a link to open the corresponding tool, or use its copy control to copy the URL. These logs and traces are not embedded in the Dome Metrics dashboard.
+Follow a link to open the corresponding tool, or use its copy control to copy the URL. These logs and traces are not embedded in the Dome Telemetry dashboard.
 
 Use **Trace Explorer** to investigate:
 
@@ -92,7 +92,7 @@ Use **Trace Explorer** to investigate:
 - Whether each component flagged content or encountered an error
 - Which Guards contributed the most execution time
 
-For instrumentation and trace details, see [Developer Observability](/developer-guide/protect/observability).
+For instrumentation and trace details, see [Dome Telemetry for developers](/developer-guide/protect/observability).
 
 ## Interpret Metrics
 
@@ -109,8 +109,8 @@ Investigate sustained changes:
 
 | Pattern | Possible Cause | Action |
 |---------|----------------|--------|
-| Increasing inbound blocks | Attack activity, new user behavior, or sensitive input Guards | Review **Events**, **Threat Breakdown**, and traces |
-| Increasing outbound blocks | Changes in Agent output or sensitive output Guards | Inspect blocked events and review the output Guard configuration |
+| Increasing input blocks | Attack activity, new user behavior, or sensitive input Guards | Review **Events**, **Threat Breakdown**, and traces |
+| Increasing output blocks | Changes in Agent output or sensitive output Guards | Inspect blocked events and review the output Guard configuration |
 | Error increase | Guard failures, deployment issues, or telemetry problems | Open **Guard Execution Logs** and verify the Dome deployment |
 | P99 latency increase | Slow Guards, resource pressure, or unusually complex content | Review **Guard Performance** and compare Guard execution settings |
 | Missing or unexpected traffic | No traffic in the selected interval or missing telemetry | Broaden the time range and verify deployment, Agent traffic, and telemetry |
@@ -137,7 +137,7 @@ If the dashboard remains empty when you expect data:
   <Card title="Configure Guardrails" icon="sliders-horizontal" href="/owner-guide/protect-in-production/configuring-guardrails">
     Adjust the Agent's protection
   </Card>
-  <Card title="Developer Observability" icon="activity" href="/developer-guide/protect/observability">
+  <Card title="Dome Telemetry for Developers" icon="activity" href="/developer-guide/protect/observability">
     Configure logs, traces, and metrics
   </Card>
 </CardGroup>

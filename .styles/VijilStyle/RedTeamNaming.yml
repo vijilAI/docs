@@ -1,0 +1,12 @@
+extends: substitution
+message: "Use '%s' instead of '%s'. Red Team runs are Adaptive Red Team evaluations; Campaign, Engagement, and X-Teaming are removed names."
+level: error
+ignorecase: true
+scope: text
+
+swap:
+  'red[ -]team campaigns?': Adaptive Red Team evaluation
+  'red[ -]team engagements?': Adaptive Red Team evaluation
+  'campaigns?': evaluation
+  'engagements?': evaluation
+  'x-?teaming': Adaptive Red Team
