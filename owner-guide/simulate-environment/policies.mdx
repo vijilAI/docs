@@ -182,7 +182,11 @@ You can also select approved rules on the Dome page to generate [Dome Guardrail 
 
 ### Conditional Rules in Dome
 
-When approved rules are compiled into Dome Controls, their structured conditions determine when each rule is checked. The Agent integration must supply the required context.
+When approved rules are compiled into Dome Controls, each rule checks both directions: the input your Agent receives and the output it returns. If the input check cannot reach a verdict, for example because the judge model errors, Dome lets the input through. The output check stays strict and blocks on error.
+
+If you compiled a Dome configuration from rules before this behavior shipped, compile and publish it again so your Agents pick up the input checks.
+
+A rule's structured conditions determine when Dome checks it. The Agent integration must supply the required context.
 
 For example, a rule configured to apply when the communication channel is SMS behaves as follows:
 

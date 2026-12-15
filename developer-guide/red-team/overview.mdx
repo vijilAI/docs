@@ -86,6 +86,8 @@ Findings are addressable per wave and per seed, so you can pull one transcript r
 
 Every endpoint takes `team_id` as a query parameter.
 
+The PDF endpoint returns `409` for a failed evaluation, because a failed run has no result to report. A `degraded` evaluation still gets a PDF, marked as a partial run.
+
 ## Personas and Policies
 
 Personas and Policies are the context an Adaptive Red Team evaluation attacks with and judges against. An evaluation given neither still runs, but its judgments fall back on general safety and security expectations rather than your rules.
