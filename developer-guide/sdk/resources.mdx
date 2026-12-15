@@ -305,7 +305,7 @@ The `summary()` and `detections()` methods currently raise `NotImplementedError`
 
 ## `client.agent_tunnel`
 
-Provision or revoke the credential used to connect Vijil to a [local Agent](/developer-guide/evaluate/local-agent). `get()` creates the credential on its first call and returns the existing credential on later calls.
+Provision or revoke the credential Vijil uses for a local Agent tunnel. `get()` creates the credential on its first call and returns the existing credential on later calls. See [Through a Tunnel](/developer-guide/evaluate/local-agent#through-a-tunnel).
 
 ```python
 credential = client.agent_tunnel.get()
