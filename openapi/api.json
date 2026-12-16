@@ -1481,7 +1481,7 @@
           "agent-configurations"
         ],
         "summary": "Compile Policy Controls",
-        "description": "Compile each policy's approved rules into PolicyRuleJudge-wired Controls.\n\nMerges into this agent's Dome config pending slot via the existing\ncreate/update lifecycle. Always lands pending for human review --\nPolicyGapCompiler passes skip_auto_apply=True, which overrides the\nagent's own dome_manually_configured flag, since that flag's\n\"auto-apply on save\" behavior is for a human directly editing and\nsaving a config they already reviewed, not for an automated proposal\nnobody has looked at yet. One Control per consequence.action bucket is\ngenerated per policy, tagged so a later call for the same policy_id\nreplaces only its own previously-generated controls (other policies'\ncontrols, and anything a human added by hand, are left untouched). Run\non explicit trigger only; see\ndocs/policy-enforcement/2026-10-06-policy-enforcement-scoping.md in\nvijil-dome for the design this implements.",
+        "description": "Compile each policy's approved rules into PolicyRuleJudge-wired Controls.\n\nMerges into this agent's Dome config pending slot via the existing\ncreate/update lifecycle. Always lands pending for human review --\nPolicyGapCompiler passes skip_auto_apply=True, which overrides the\nagent's own dome_manually_configured flag, since that flag's\n\"auto-apply on save\" behavior is for a human directly editing and\nsaving a config they already reviewed, not for an automated proposal\nnobody has looked at yet. Each consequence.action bucket yields two\nControls per policy, one on the input and one on the output,\ntagged so a later call for the same policy_id replaces only its own\npreviously-generated controls (other policies' controls, and anything a human added by hand, are left untouched). Run\non explicit trigger only; see\ndocs/policy-enforcement/2026-10-06-policy-enforcement-scoping.md in\nvijil-dome for the design this implements.",
         "operationId": "compile_policy_controls_v1_agent_configurations__agent_id__dome_configs_compile_policies_post",
         "parameters": [
           {
@@ -5659,7 +5659,7 @@
           "policy-resolution"
         ],
         "summary": "Resolve",
-        "description": "Resolve the Policies assigned to a context into a compiled Dome config with provenance.\n\nPOST because the context is a growing body of ids that shouldn't land in URLs or access logs; it changes nothing.",
+        "description": "Resolve the Policies assigned to a context into a compiled Dome config with provenance.\n\nPOST because the context is a growing body of ids that shouldn't land in URLs or access logs; it changes nothing.\n\nA shadow_scanner_id is translated to its Device and assigned Person here. An unknown or unlinked one is not an error: it answers 200 with device_link set.\nAnything but linked applies no Device or Person Rules: only the Org's and, when agent_id is given, the Agent's.\n\nA scanner request does not return the Device or Person it resolved to.\nProvenance does name the team's own assignments that applied, so a team can tell which Device or Person only when it has itself assigned a Policy to it.\ndevice_link does tell the caller whether the scanner id belongs to a Device in the organization.",
         "operationId": "resolve_v1_policy_resolution_resolve_post",
         "parameters": [
           {
@@ -5703,7 +5703,7 @@
             }
           },
           "403": {
-            "description": "X-Vijil-Team missing or naming a team the caller is not in; no agent:read on the team; no directory:read when person_id or device_id is given; or detail starts 'Permission denied: <field>:' for a Person or Device outside the directory organization"
+            "description": "X-Vijil-Team missing or naming a team the caller is not in; no agent:read on the team; no directory:read when person_id, device_id or shadow_scanner_id is given; or detail starts 'Permission denied: <field>:' for a Person or Device outside the directory organization"
           },
           "404": {
             "description": "detail starts 'Resource not found: <field>:' for an unknown id or another team's Agent"
@@ -5711,11 +5711,8 @@
           "409": {
             "description": "detail contains 'rule_conflict:' when the strongest holders of a rule_id tie, or 'directory_not_configured:' when a Person or Device is given and the install has no directory organization"
           },
-          "500": {
-            "description": "detail starts 'policy_compile_failed:' when a stored Policy doesn't compile"
-          },
           "422": {
-            "description": "Validation Error",
+            "description": "Invalid body, including shadow_scanner_id combined with person_id or device_id, agent_type without shadow_scanner_id or with agent_id, or an agent_type that is blank once trimmed",
             "content": {
               "application/json": {
                 "schema": {
@@ -5723,6 +5720,9 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "detail starts 'policy_compile_failed:' when a stored Policy doesn't compile"
           }
         }
       }
@@ -23177,6 +23177,17 @@
         "title": "AgentLifecycleUpdate",
         "description": "Request model for updating an agent's trust lifecycle stage."
       },
+      "AgentLink": {
+        "type": "string",
+        "enum": [
+          "linked",
+          "unregistered",
+          "ambiguous",
+          "no_application"
+        ],
+        "title": "AgentLink",
+        "description": "How an agent_type resolved on the scanner's Device.\n\nlinked: one live (active or draft) Agent of the caller's team is registered for it; its Rules apply.\nunregistered: no live Agent of the caller's team. ambiguous: more than one, so neither applies.\nno_application: no application of that type, or the scanner is not linked (see device_link)."
+      },
       "AgentMetadata": {
         "properties": {
           "role": {
@@ -26055,6 +26066,15 @@
         ],
         "title": "DeviceApplicationSource",
         "description": "An application the Discover endpoint scanner found on a device (an Identify graph row)."
+      },
+      "DeviceLink": {
+        "type": "string",
+        "enum": [
+          "linked",
+          "unlinked"
+        ],
+        "title": "DeviceLink",
+        "description": "How a shadow_scanner_id resolved.\n\nlinked: a Device in the directory organization has that scanner id; its Rules apply, and its assigned Person's when that Person is in the organization too.\nunlinked: no Device in the directory organization has that scanner id (unknown id, Device outside it, or no organization).\nNo Device or Person Rules apply to unlinked: only the Org's and, when agent_id is given, the Agent's.\nClients must treat any value other than linked, including values added later, the same way."
       },
       "DimensionListResponse": {
         "properties": {
@@ -29419,6 +29439,34 @@
             ],
             "title": "Agent Id",
             "description": "Agent in the caller's team"
+          },
+          "shadow_scanner_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shadow Scanner Id",
+            "description": "Shadow scanner id of a laptop, matched exactly; Console finds its Device and Person. Not allowed together with a person or device id"
+          },
+          "agent_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Type",
+            "description": "Application type on the scanner's laptop, such as claude-code, trimmed and lowercased; needs shadow_scanner_id, not agent_id"
           }
         },
         "additionalProperties": false,
@@ -29449,6 +29497,28 @@
             "type": "array",
             "title": "Provenance",
             "description": "Weakest first: scope, then rank from highest to lowest; config_body controls follow the same order"
+          },
+          "device_link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeviceLink"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null exactly when shadow_scanner_id was not given; otherwise how it resolved (see DeviceLink). Treat any value other than linked as unlinked"
+          },
+          "agent_link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentLink"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null exactly when agent_type was not given; otherwise how it resolved (see AgentLink). Treat any value other than linked as no Agent"
           }
         },
         "type": "object",
@@ -29478,7 +29548,8 @@
                 "type": "null"
               }
             ],
-            "title": "Person"
+            "title": "Person",
+            "description": "Null on a shadow_scanner_id request even when linked"
           },
           "device": {
             "anyOf": [
@@ -29490,7 +29561,8 @@
                 "type": "null"
               }
             ],
-            "title": "Device"
+            "title": "Device",
+            "description": "Null on a shadow_scanner_id request even when linked"
           },
           "agent": {
             "anyOf": [
@@ -29502,7 +29574,8 @@
                 "type": "null"
               }
             ],
-            "title": "Agent"
+            "title": "Agent",
+            "description": "The agent_id sent, or the caller's own Agent when agent_link is linked"
           }
         },
         "type": "object",
