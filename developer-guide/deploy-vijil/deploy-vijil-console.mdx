@@ -44,7 +44,7 @@ Before starting, review the full list of AWS resources and external services thi
 | ECR Cross-Account Pull | Yes (if using Vijil ECR) | **Vijil + Customer** | [Step 2: ECR](#ecr-pull-access) |
 | Diamond Artifacts | Yes | **Vijil** copies to your bucket | [Step 2: Diamond Artifacts](#diamond-artifacts) |
 | Detector Models | Yes | **Vijil + Customer** | [Step 2: Detector Model Downloads](#detector-model-downloads) |
-| LLM API Keys | Yes | Customer (Groq, Azure) | [Step 3: Secrets](#step-3-helm-values-and-secrets) |
+| LLM API Keys | Yes | Customer (Azure) | [Step 3: Secrets](#step-3-helm-values-and-secrets) |
 | Darwin (separate Helm chart) | If evolution enabled | Customer | [Step 4.5: Darwin](#step-4-5-deploy-darwin-evolution-engine) |
 | Route 53 DNS Records | Yes | Customer | [Step 5: DNS](#step-5-dns) |
 
@@ -443,6 +443,8 @@ aws iam attach-role-policy \
 
 The telemetry stack (Grafana, Loki, Mimir, Tempo) uses PersistentVolumeClaims backed by EBS. The driver must be installed **before** `helm install`.
 
+Loki and Mimir keep 30 days of logs and metrics, and Tempo keeps 48 hours of traces. Their compactors delete older data automatically, so size the volumes for that window rather than for unbounded growth.
+
 Install the driver via Helm first (this creates the `ebs-csi-controller-sa` service account that the IRSA script needs), then run the IRSA setup script:
 
 ```bash
@@ -645,10 +647,8 @@ secrets:
     POSTGRES_PASSWORD: "the-rds-password-you-set-in-step-1"
     SECRET_KEY: "<generated-secret-key>"
 
-    # Report enrichment (Groq). Override the model with commonEnv.REPORTS_ENRICHER_MODEL.
-    GROQ_API_KEY: "your-groq-api-key"
-
-    AZURE_API_KEY: "your-azure-api-key"         # Diamond LLM Detectors
+    # Diamond LLM Detectors, report enrichment, rule extraction, custom Harnesses
+    AZURE_API_KEY: "your-azure-api-key"
 
   # LLM for code scan Jobs
   vijil-scan:
@@ -656,16 +656,21 @@ secrets:
     model: "openai/gpt-oss-120b"
     api-key: "your-api-key"
 
-  # LLM for policy rule extraction; omit to disable it
-  vijil-policy-rules-agent:
-    GOOGLE_API_KEY: "your-google-api-key"
+  # LLM for policy rule extraction; inherits AZURE_API_KEY from vijil-console
+  vijil-policy-rules-agent: {}
 ```
 
-Currently, Diamond's LLM Detectors use Azure `gpt-oss-120b`.
-Supply the API key for the endpoint configured in `commonEnv.AZURE_API_BASE`.
-The chart copies it into `diamond-secrets` for evaluation Jobs.
+`AZURE_API_KEY` is the key for the endpoint configured in `commonEnv.AZURE_API_BASE`. The chart copies it into the evaluation, rule extraction, and custom Harness Jobs, so you set it once. It covers:
 
-Rule extraction also accepts `AZURE_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`.
+- **Diamond LLM Detectors** and **report enrichment**, which use `gpt-oss-120b`
+- **Policy rule extraction**, which uses `gpt-oss-120b` unless you override it
+- **Custom Harness generation**
+
+To run rule extraction on another provider, set `GOOGLE_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY` under `vijil-policy-rules-agent`. With `GOOGLE_API_KEY` set, rule extraction and custom Harness generation default to `gemini-2.5-flash`.
+
+<Note>
+Report enrichment no longer reads `GROQ_API_KEY`. To point it at an endpoint other than Azure, set `REPORTS_ENRICHER_API_KEY`, `REPORTS_ENRICHER_BASE_URL`, and `REPORTS_ENRICHER_MODEL` in `commonEnv`.
+</Note>
 
 <Danger>
 **Never commit `secrets.yaml`** — add it to `.gitignore`.
