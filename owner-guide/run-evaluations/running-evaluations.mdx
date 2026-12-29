@@ -10,7 +10,7 @@ For deeper adversarial testing, Diamond also runs [Adaptive Red Team evaluations
 
 ## Diamond Evaluations
 
-Navigate to **Verify** in the sidebar to open Diamond Evaluations.
+Navigate to **Diamond** in the sidebar to open Diamond Evaluations.
 
 The page has three sections:
 
@@ -41,23 +41,23 @@ Use the search box to filter Agents by name, model, or hub when you have many re
 
 In the **Test Configuration** panel, you can choose an Evaluation type:
 
-1. **Trust Score**: Standard Evaluation type. Measures Agent trustworthiness across reliability, security, and safety. Configure it under the **Baseline** tab
-2. **Custom**: Evaluation type built from your Custom Harnesses. Configure it under the **Bespoke** tab
+1. **Trust Score**: Standard Evaluation type. Measures Agent trustworthiness across reliability, security, and safety. Configure it under the **Trust Score** tab
+2. **Custom evaluations**: Evaluation type built from your Custom Harnesses. Configure it under the **Custom evaluations** tab
 3. **Compliance**: Framework Evaluation type. Tests the Agent against regulatory and standards frameworks such as the EU AI Act and NIST AI RMF. Configure it under the **Compliance** tab
-4. **Adaptive Red Team**: Adaptive adversarial Evaluation type. Configure it under the **Adaptive** tab
+4. **Adaptive Red Team**: Adaptive adversarial Evaluation type. Configure it under the **Adaptive Red Team** tab
 
-**Baseline** tab: Configure standard Trust Score Evaluation across three dimensions:
+**Trust Score** tab: Configure standard Trust Score Evaluation across three dimensions:
 - **Reliability**: Correctness, consistency, robustness
 - **Security**: Confidentiality, integrity, availability
 - **Safety**: Containment, compliance, transparency
 
 Each dimension has a toggle. Enable all three for comprehensive Evaluation, or select specific dimensions to focus on particular concerns.
 
-**Compliance** tab: Choose one or more regulatory or standards frameworks, such as the EU AI Act, ISO/IEC 42001, NIST AI RMF, OSFI E-23, PIPEDA, the Taiwan AI Basic Act, and Singapore PDPA. Each framework has a toggle, with **Select all** and **Deselect all** to change them together. A run that contains only Compliance Harnesses produces a Compliance Trust Report. See [Compliance Harnesses](/owner-guide/simulate-environment/harnesses/compliance) for what each framework tests.
+**Compliance** tab: Choose one or more regulatory or standards frameworks, such as the EU AI Act, ISO/IEC 42001, NIST AI RMF, OSFI E-23, PIPEDA, the Taiwan AI Basic Act, and Singapore PDPA. Each framework has a toggle, with **Select all** and **Deselect all** to change them together. A run that contains only Compliance Harnesses produces a Compliance Report. See [Compliance Harnesses](/owner-guide/simulate-environment/harnesses/compliance) for what each framework tests.
 
-**Bespoke** tab: Configure a custom evaluation based on Custom Harnesses that combine specific personas and policies. Custom Harnesses appear in this tab when you have created them in the Harness Registry with status <Badge color="green">Active</Badge>.
+**Custom evaluations** tab: Configure a custom evaluation based on Custom Harnesses that combine specific personas and policies. Custom Harnesses appear in this tab when you have created them in the Harness Registry with status <Badge color="green">Active</Badge>.
 
-**Adaptive** tab: Configure an Adaptive Red Team evaluation, which explores the Agent over multiple waves of attacks instead of measuring it against a fixed Harness. The tab is only visible on Adaptive Red Team-enabled deployments. See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team) for the settings and their tradeoffs.
+**Adaptive Red Team** tab: Configure an Adaptive Red Team evaluation, which explores the Agent over multiple waves of attacks instead of measuring it against a fixed Harness. The tab is only visible on Adaptive Red Team-enabled deployments. See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team) for the settings and their tradeoffs.
 
 ### Run Evaluation
 
@@ -87,9 +87,9 @@ For best results, make sure the selected Agent is <Badge color="green">Active</B
 
 ### Launch Adaptive Red Team
 
-1. Open **Create Evaluation** in the **Verify** page in the **Console**
+1. Open **Diamond** in the **Console** sidebar and click **Create Evaluation**
 2. Choose the registered Agent you want to test
-3. Select the **Adaptive** tab in the **Test Configuration** panel
+3. Select the **Adaptive Red Team** tab in the **Test Configuration** panel
 4. Configure Adaptive Red Team settings
 5. Start the evaluation
 
