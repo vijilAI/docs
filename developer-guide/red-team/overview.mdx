@@ -14,7 +14,7 @@ An Adaptive Red Team run is a Diamond evaluation with `type` set to `redteam`. I
 
 | Interface | How To Reach It |
 |-----------|-----------------|
-| **Console** | The **Adaptive** tab in **Create Evaluation**. See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team). |
+| **Console** | The **Adaptive Red Team** tab in **Create Evaluation**. See [Run an Adaptive Red Team Evaluation](/owner-guide/red-team/running-adaptive-red-team). |
 | **MCP** | `eval_run` with `type` set to `redteam`, then the `eval_redteam_*` tools. See the [MCP tool catalog](/developer-guide/agentic/tools#adaptive-red-team-evaluations). |
 | **Python SDK** | `client.evaluate(agent_id, type="redteam")`, then the `client.evaluations.redteam_*` methods. See [Run Evaluations](/developer-guide/evaluate/running-evaluations). |
 | **REST API** | `POST /v1/evaluations` with `"type": "redteam"`, then the reads under `/v1/evaluations/{evaluation_id}/redteam`. |

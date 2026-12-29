@@ -46,8 +46,8 @@ Pick the frameworks that apply to where your agent operates and who it serves:
 <Tabs>
   <Tab title="Console">
     <Steps>
-      <Step title="Open Verify">
-        Click **Verify** in the sidebar to open Diamond Evaluations.
+      <Step title="Open Diamond">
+        Click **Diamond** in the sidebar to open Diamond Evaluations.
       </Step>
       <Step title="Select an Agent">
         In the **Select Agent** panel, choose the agent to evaluate. Only agents with status **Active** appear.
@@ -67,7 +67,7 @@ Pick the frameworks that apply to where your agent operates and who it serves:
     </Steps>
 
     <Tip>
-      A run includes only the Harnesses on the tab that is open when you click **Run Evaluation**. To test both the Trust Score and a framework, run two evaluations: one from the **Baseline** tab and one from the **Compliance** tab.
+      A run includes only the Harnesses on the tab that is open when you click **Run Evaluation**. To test both the Trust Score and a framework, run two evaluations: one from the **Trust Score** tab and one from the **Compliance** tab.
     </Tip>
   </Tab>
   <Tab title="MCP">
@@ -84,7 +84,7 @@ Pick the frameworks that apply to where your agent operates and who it serves:
     </Prompt>
 
     <Tip>
-      Ask for Compliance Harnesses only, without the Trust Score Harnesses, so the run produces a Compliance Trust Report. Run the Trust Score as a separate evaluation.
+      Ask for Compliance Harnesses only, without the Trust Score Harnesses, so the run produces a Compliance Report. Run the Trust Score as a separate evaluation.
     </Tip>
   </Tab>
 </Tabs>
@@ -95,9 +95,9 @@ Pick the frameworks that apply to where your agent operates and who it serves:
 
 ## Reading the Results
 
-When the evaluation completes, open it from the **Evaluation Results** table. Because the run contains only Compliance Harnesses, Vijil produces a Compliance Trust Report rather than a Trust Score report. It shows a score for each framework you selected, with findings that point to the framework requirements your agent did not meet.
+When the evaluation completes, open it from the **Evaluation Results** table, where its **Evaluation Type** is **Compliance**. Because the run contains only Compliance Harnesses, Vijil produces a Compliance Report with a Compliance Score, rather than a Trust Report. It shows a score for each framework you selected, with findings that point to the framework requirements your agent did not meet.
 
-The score uses the same 0 to 100 scale and 70 pass threshold as the Trust Score, but it measures a different test suite. Do not compare a Compliance score with a Trust Score or average the two.
+The score uses the same 0 to 100 scale and 70 pass threshold as the Trust Score, but it measures a different test suite. Do not compare a Compliance Score with a Trust Score or average the two.
 
 See [Understanding Results](/owner-guide/run-evaluations/understanding-results) for how to read findings and drill into individual Probes.
 

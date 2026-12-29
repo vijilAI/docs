@@ -900,15 +900,11 @@ Optionally seed default content:
 # Predefined agents (Groq, OpenAI, etc.)
 poetry run python scripts/seed_agents.py
 
-# System preset personas (professional + adversarial)
-poetry run python scripts/seed_persona_presets.py
-
 # Demographic dimensions for bias testing
 poetry run python scripts/seed_demographics.py
-
-# Compliance policy presets (GDPR, CCPA, OWASP, etc.)
-poetry run python scripts/seed_policy_presets.py
 ```
+
+Persona and policy presets do not need a script. Each team receives the standard set the first time someone lists its presets.
 
 **For staging environments with in-cluster sample agents:** Set these env vars before running `seed_agents.py` to point seeded agents at in-cluster sample agent services:
 
