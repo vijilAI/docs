@@ -1,6 +1,6 @@
 ---
 title: 'Create and Manage Targets'
-description: 'Create, scan, schedule, and delete Targets from the Console or the command line.'
+description: 'Create, scan, schedule, and delete Targets from the Console or with MCP.'
 icon: 'target'
 ---
 
@@ -10,90 +10,73 @@ group under.
 ## Create a Target
 
 <Note>
-The Console calls this object a **Target** on the **Targets** tab and a **scan surface** in
-the **New Scan** modal. The command line calls it a **deployment**, so every command that
-acts on a Target uses the `deployment-*` name. All three are the same object.
+MCP tools and the API call a Target a **deployment**. Both names mean the same object.
 </Note>
 
 <Tabs>
   <Tab title="Console">
     <Steps>
-      <Step title="Open the New Scan Modal">
-        Open **Discover** in the sidebar and press **+ New Scan**. If the modal shows tabs,
-        stay on **Scan surfaces**.
+      <Step title="Open Setup Discovery">
+        Open **Discover** in the sidebar and choose the **Setup Discovery** tab.
       </Step>
-      <Step title="Add a Scan Surface">
-        Press **+ Add new scan surface** below the list of existing Targets.
-      </Step>
-      <Step title="Name It">
-        Enter a **Scan surface name**, for example `prod-eks-us-west-2`, and press **Create
-        scan surface**. **Back** returns you to the list without creating anything.
+      <Step title="Add a Target">
+        Press **Add Target**, enter a **Target name**, for example `prod-eks-us-west-2`, and
+        press **Create**.
       </Step>
       <Step title="Copy the Credentials">
-        The modal changes to **Scan surface created** and shows two values, each with a copy
-        button:
+        The Console shows two values, each with a copy button:
 
         | Value | Use it for |
         |-------|------------|
-        | **Scan surface ID** | The Target identifier. Every Collector and every command that acts on this Target needs it. |
-        | **Enrollment code** | A credential the Console mints for you, so the first Collector can enroll without a trip to the **Scanners** sub-tab. |
+        | **Target ID** | Identifies the Target. Every Collector you install needs it. |
+        | **Enrollment code** | Lets your first Collectors join the Target. |
 
         <Warning>
         The Console shows the enrollment code in full **once**. Copy it before you press
-        **Done**, because it cannot be retrieved later. If minting fails, press **Retry mint**.
+        **Done**, because you cannot retrieve it later. If the Console could not generate the
+        code, press **Retry**.
         </Warning>
-
-        Press **Done**. The new Target appears on the **Targets** tab.
+      </Step>
+      <Step title="Set a Schedule">
+        Turn on **Schedule scans** to scan the Target on a recurring basis, or leave it off and
+        [add a schedule later](#schedule-recurring-scans). Then press **Done**.
       </Step>
     </Steps>
 
-    The enrollment code the Console mints allows **any** scanner kind and expires after **24
-    hours**. For a narrower code, such as one limited to `endpoint_macos`, generate it on the
-    [Scanners sub-tab](/owner-guide/discover/collectors#choose-a-credential) instead, and
-    revoke the one the Console minted.
+    This enrollment code allows **any** scanner kind and expires after **48 hours**. For a
+    narrower code, [generate one on the Target page](/owner-guide/discover/collectors#choose-a-credential)
+    and revoke this one.
 
     The Console creates `scanner` Targets only. To create a `dlp` Target fed by Dome
-    telemetry, use the command line.
+    telemetry, use MCP.
   </Tab>
-  <Tab title="CLI">
-    ```bash
-    vijil discover deployment-create --name "laptops" --type scanner --json
-    ```
+  <Tab title="MCP">
+    With Claude Code connected to Vijil (see the one-time setup in [Register Agents](/owner-guide/register-agents/registering-agents)), name the Target and its type:
 
-    | Flag | Description |
-    |------|-------------|
-    | `--name` | Display name for the Target |
-    | `--type` | `scanner` for anything that scans, `dlp` for a Target fed by Dome telemetry |
-    | `--json` | Output as JSON |
+    <Prompt description="Create a Discover deployment named laptops of type scanner">
+    Create a Discover deployment named laptops of type scanner
+    </Prompt>
+
+    Use type `scanner` for anything that scans, or `dlp` for a Target fed by Dome telemetry.
+    Keep the `id` from the response, which is the Target ID.
 
     <Warning>
-    The response contains a live credential, an `install_token` in plaintext. Never pipe this
-    command to a file or into a continuous integration log. Copy the `id` and let the rest
-    scroll away.
+    The response contains a live credential, an `install_token` in plaintext. Do not share or
+    save the conversation where others can read it.
     </Warning>
-
-    The `id` in the response is the Target identifier. Every command that acts on this Target
-    needs it.
   </Tab>
 </Tabs>
 
-## The Targets Tab
+## Find Your Targets
 
-Open **Discover** in the sidebar and choose the **Targets** tab. Filter chips across the top
-count Targets by kind: **All**, Endpoint, Browser, Network, Cloud, and Source code. A
-Kubernetes cluster counts under **Network**, because the in-cluster Collector and the
-network scanner report as the same scanner kind.
+The **Setup Discovery** tab lists every Target, including the repositories you scanned.
+Filter the list by kind: Endpoint, Browser, Network, Cloud, or Source code. A Kubernetes
+cluster counts under **Network**, because the in-cluster Collector and the network scanner
+report as the same scanner kind.
 
-| Column | What it shows |
-|--------|---------------|
-| **Source** | The Target name you gave it |
-| **Kind** | What kind of Collector reports into it. A dash means none has reported yet. |
-| **Last scan** | How long ago the most recent scan ran |
-| **Agents** | How many Collectors report into this Target |
-| **Actions** | Copy the Target identifier, or [delete the Target](#delete-a-target). Source code rows show only a delete icon, which removes the code scan. |
-
-A chevron at the start of each row expands it to show that Target's findings, grouped into
-`AI`, `Non-AI`, and `Uncertain`.
+Expand a row to see that Target's findings, which you can filter by `AI`, `Non-AI`, and
+`Uncertain`. The icons in the **Actions** column scan the Target, copy its identifier, or
+[delete it](#delete-a-target).
 
 <Warning>
 The **Agents** column counts **Collectors**. A Target showing three agents has three
@@ -103,107 +86,84 @@ scanners installed against it. This column is separate from the
 
 ## Inside a Target
 
-Click a Target to open it. The identifier sits under the title with a copy button, and the
-top right shows connection state and a **Scan now** button.
+Click a Target's name to open it. The badge at the top right shows whether its Collectors are
+[connected](/owner-guide/discover/collectors#verify-a-collector-connected).
 
-Two counters sit across the top:
+<CardGroup cols={2}>
+  <Card title="Setup" icon="key-round">
+    Enrollment codes and the recurring scan schedule.
+  </Card>
+  <Card title="Scanners" icon="satellite-dish">
+    The Collectors that joined this Target, and when each last reported.
+  </Card>
+  <Card title="Coverage and Activity" icon="chart-column">
+    What the last scan found in scope, and activity from [Dome](/concepts/platform/dome).
+  </Card>
+  <Card title="Scan History" icon="history">
+    Every scan run against this Target and what each returned.
+  </Card>
+</CardGroup>
 
-| Counter | Meaning |
-|---------|---------|
-| **In scope** | Discovered and probed in this environment |
-| **External providers** | Providers the network can reach. A provider appears here even when nobody uses it. |
-
-After the first scan, a line beneath the counters summarizes the most recent scan: when it
-ran, which Collector kind reported it, and how many Collectors it covered.
-
-Below that sit two panels, **Usage insights** and **Agent activity**. Both fill only from
-Vijil [Dome](/concepts/platform/dome) telemetry pointed at this Target, and both stay empty
-on a Target that only runs scans.
-
-<Warning>
-The word "Agent" carries two meanings on this screen. In the **Agent activity** panel it
-means an AI Agent. In the **Agents** column and the connection badge it means a Collector.
-</Warning>
-
-Below them, five sub-tabs:
-
-| Sub-tab | What it holds |
-|---------|---------------|
-| **Scan history** | Every scan run against this Target and what each returned |
-| **Schedule** | Recurring scan configuration |
-| **Scanners** | Scanner tokens and enrollment codes for this Target |
-| **Policies** | Rules that say what this scope allows |
-| **Violations** | Findings that breached those rules |
-
-The header badge reads **Agent online**, **Agent stale**, **No agent reporting**, or **No
-agent connected**.
 
 ## Run a Scan
 
-Press **Scan now** on the Target, or:
-
-```bash
-vijil discover scan-now <target-id>
-```
-
-You can also press **+ New Scan** on **Discover**. If the modal shows tabs, stay on
-**Scan surfaces**. The modal calls Targets "scan surfaces". Pick one and press **Scan**.
-When there are more than five, a filter box above the list matches by name or identifier.
-If the Target you want is not in the list, press **+ Add new scan surface** below it to
-[create one](#create-a-target) without leaving the modal.
+<Tabs>
+  <Tab title="Console">
+    Open the Target and press **Scan now**, or press the scan icon in its row on the **Setup
+    Discovery** tab.
+  </Tab>
+  <Tab title="MCP">
+    <Prompt description="Run a Discover scan now on deployment a1b2c3d4-…">
+    Run a Discover scan now on deployment a1b2c3d4-…
+    </Prompt>
+  </Tab>
+</Tabs>
 
 Collectors poll every 30 seconds by default, so expect a short delay before the scan starts.
 
-**Scan now** reaches only Collectors that checked in within the last 24 hours. If none
-have, the Console tells you that it queued nothing. If the Target has no Collector
-connected, the Console asks you to confirm first.
+A scan reaches only Collectors that checked in within the last 24 hours. If none have, the
+Console tells you that it queued nothing.
 
 ## Schedule Recurring Scans
 
-Open the **Schedule** sub-tab, or use the command line:
-
-```bash
-vijil discover config-get <target-id>
-vijil discover config-set <target-id> --body @schedule.json
-```
-
-`--body` takes a JSON object inline, or `@file` to read one from a file.
-
 Schedule a recurring scan for any Target you intend to keep.
-
-## Delete a Target
 
 <Tabs>
   <Tab title="Console">
-    <Steps>
-      <Step title="Find the Target">
-        Open **Discover** and choose the **Targets** tab.
-      </Step>
-      <Step title="Press the Trash Icon">
-        In the **Actions** column of the Target's row, press the trash icon labeled
-        **Delete scan surface**.
-      </Step>
-      <Step title="Confirm">
-        The **Delete scan surface?** dialog names the Target and lists what goes with it.
-        Press **Delete** to confirm, or **Cancel** to keep it.
-      </Step>
-    </Steps>
+    Open the Target. Under **Setup**, choose how often to scan in **Schedule scans**, then press
+    **Save**.
 
-    The Console confirms with **Scan surface deleted**, and the row disappears from the list.
+    A Target keeps one schedule in the Console. Saving replaces the current one. Times are in
+    your local time, and daylight saving can shift a scan by one hour.
   </Tab>
-  <Tab title="CLI">
-    ```bash
-    vijil discover deployment-delete <target-id>
-    ```
-
-    The command asks for confirmation. Pass `--yes` in a script.
+  <Tab title="MCP">
+    <Prompt description="Show the scan schedule for Discover deployment a1b2c3d4-…, then change it to run every day at 06:00 UTC">
+    Show the scan schedule for Discover deployment a1b2c3d4-…, then change it to run every day at 06:00 UTC
+    </Prompt>
   </Tab>
 </Tabs>
+
+## Delete a Target
 
 <Warning>
 Deleting a Target cannot be undone. It removes the Target's Collectors, enrollment codes,
 policies, and scan history.
 </Warning>
+
+<Tabs>
+  <Tab title="Console">
+    1. Open **Discover** and choose the **Setup Discovery** tab.
+    2. In the Target's row, press the trash icon labeled **Delete Target**.
+    3. Press **Delete** to confirm.
+  </Tab>
+  <Tab title="MCP">
+    <Prompt description="Delete Discover deployment a1b2c3d4-…">
+    Delete Discover deployment a1b2c3d4-…
+    </Prompt>
+
+    The tool does not ask for a second confirmation, so check the identifier first.
+  </Tab>
+</Tabs>
 
 You can skip revoking the credentials first. Any Collector still installed on a machine
 loses its ability to report, so uninstall those separately.

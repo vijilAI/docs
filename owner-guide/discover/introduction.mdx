@@ -27,27 +27,19 @@ per network, one per cluster, one per cloud account.
 
 <Steps>
   <Step title="Create Your First Target">
-    <Tabs>
-      <Tab title="Console">
-        Open **Discover** in the sidebar and press **+ New Scan**. If the modal shows tabs, stay on **Scan surfaces**. Press **+ Add new scan surface**, enter a name such as `laptops`, and press **Create scan surface**.
+    Open **Discover** in the sidebar and choose the **Setup Discovery** tab. Press **Add Target**, enter a name such as `laptops`, and press **Create**.
 
-        The modal shows a **Scan surface ID** and an **Enrollment code**. The ID is the Target identifier you use everywhere below. The enrollment code lets your first Collectors enroll, allows any scanner kind, and expires after 24 hours.
+    The Console shows a **Target ID** and an **Enrollment code**. Every Collector you install needs the ID. The enrollment code lets your first Collectors join, allows any scanner kind, and expires after 48 hours.
 
-        <Warning>
-        The enrollment code appears in full only once. Copy both values before you press **Done**.
-        </Warning>
-      </Tab>
-    </Tabs>
-
-    <Note>
-    The **New Scan** modal calls a Target a **scan surface**. Both names mean the same object.
-    </Note>
+    <Warning>
+    The enrollment code appears in full only once. Copy both values before you press **Done**.
+    </Warning>
 
     <Tip>More detail on [Create and Manage Targets](/owner-guide/discover/targets).</Tip>
   </Step>
 
   <Step title="Find It in the Console">
-    Open **Discover** and choose the **Targets** tab. Your new Target appears in the list with no kind, no scan, and no agents.
+    Your new Target appears on the **Setup Discovery** tab with no kind, no scan, and no agents.
 
     Click it to open the Target.
 
@@ -59,14 +51,14 @@ per network, one per cluster, one per cloud account.
   </Step>
 
   <Step title="Create a Credential for Your First Collector">
-    If you created the Target in the Console, you already hold an enrollment code that works for 24 hours, so you can go straight to the next step. Otherwise, or if you need a scanner token, open the **Scanners** sub-tab. There are two kinds of credential.
+    The enrollment code you copied works for 48 hours, so you can go straight to the next step if it fits your install. There are two kinds of credential.
 
     | Credential | Use when |
     |------------|----------|
     | **Scanner token** | You install by hand: a Helm release, a virtual machine, a cloud connector. One token per Collector, revocable on its own. |
     | **Enrollment code** | The install is unattended: laptops through device management, an extension pushed by policy. One code serves the whole rollout wave, and each machine registers as its own Collector. |
 
-    Choose an enrollment code for a fleet.
+    Choose an enrollment code for a fleet. Generate more codes in the Target's **Setup** section. Create scanner tokens with MCP.
 
     <Tip>More detail on [Install a Collector](/owner-guide/discover/collectors).</Tip>
   </Step>
@@ -93,7 +85,7 @@ per network, one per cluster, one per cloud account.
   </Step>
 
   <Step title="Read What Came Back">
-    The **Findings** tab lists everything found across every Target, with a **Classification** column showing `AI` or `Non-AI`, and a dash where the Collector could not decide. Expand your Target's row on the **Targets** tab to see the same results split into `AI`, `Non-AI`, and `Uncertain`. Open any Resource for its evidence.
+    The **Findings** tab lists everything found across every Target, with a **Classification** column showing `AI` or `Non-AI`, and a dash where the Collector could not decide. Expand your Target's row on the **Setup Discovery** tab to filter its results by `AI`, `Non-AI`, and `Uncertain`. Open any Resource for its evidence.
 
     Then check what the scan could **not** reach. An empty finding list has two possible meanings: the scope is clean, or the Collector saw nothing.
 
@@ -109,8 +101,8 @@ per network, one per cluster, one per cloud account.
 
 ## Housekeeping
 
-- **Revoke credentials you no longer need.** Revoke both from the Scanners sub-tab. Revoking takes effect immediately.
-- **Delete Targets you no longer scan.** Press the trash icon in the Target's row on the **Targets** tab. Deleting removes the Target's Collectors, enrollment codes, policies, and scan history, and cannot be undone.
+- **Revoke credentials you no longer need.** On the Target page, revoke enrollment codes under **Setup** and Collectors under **Scanners**. Revoking takes effect immediately.
+- **Delete Targets you no longer scan.** Press the trash icon in the Target's row on the **Setup Discovery** tab. Deleting removes the Target's Collectors, enrollment codes, policies, and scan history, and cannot be undone.
 - **Keep one Target per source.** Mixing sources makes findings harder to attribute.
 - **Re-check blind spots after any access change.** A Collector that loses a permission still reports success, and its coverage shrinks.
 
