@@ -34,49 +34,64 @@ scan.
 Every Collector needs two values.
 
 **Where to report.** The control plane address. On Vijil's hosted service it is
-`https://discover.vijil.ai`. On a self-hosted Console, read it with:
+`https://discover.vijil.ai`. On a self-hosted Console, ask Claude Code for it through
+[MCP](/owner-guide/register-agents/registering-agents):
 
-```bash
-vijil discover setup-info
-```
+<Prompt description="Show my Vijil Discover setup info">
+Show my Vijil Discover setup info
+</Prompt>
 
-**Which Target.** The **Scan surface ID** the Console showed when you created the Target,
-or the `id` the command line returned. The Target page and the **Targets** tab both have
-a copy button for it. See [Create and Manage Targets](/owner-guide/discover/targets).
+**Which Target.** The **Target ID** the Console showed when you created the Target. The Target
+page and the **Setup Discovery** tab both have a copy button for it. See
+[Create and Manage Targets](/owner-guide/discover/targets).
 
 ## Choose a Credential
 
-| Credential | Use when | Mint it with |
+| Credential | Use when | Create it in |
 |------------|----------|--------------|
-| **Scanner token** | You install by hand: a virtual machine, a Helm release, a cloud connector. One token per Collector, revocable on its own. | `vijil discover scanner-mint <target-id> --scanner-kind <kind>` |
-| **Enrollment code** | The install is unattended and repeated: a laptop fleet through device management. One code serves the whole wave, and each machine registers as its own Collector. | `vijil discover enrollment-code-create <target-id>` |
+| **Scanner token** | You install by hand: a virtual machine, a Helm release, a cloud connector. One token per Collector, revocable on its own. | MCP |
+| **Enrollment code** | The install is unattended and repeated: a laptop fleet through device management. One code serves the whole wave, and each machine registers as its own Collector. | Console or MCP |
 
-Both are also available in the Console, on the **Scanners** sub-tab of the Target.
+### Generate an Enrollment Code
 
 <Info>
-Creating a Target in the Console mints an enrollment code for you. That code allows any
-scanner kind and expires after 24 hours. It suits a quick first install. For a fleet
+Creating a Target in the Console generates an enrollment code for you. That code allows any
+scanner kind and expires after 48 hours. It suits a quick first install. For a fleet
 rollout, generate a narrower code here and revoke the broad one.
 </Info>
 
-Use **+ Mint scanner token** for a scanner token, or **+ Generate code** for an enrollment
-code.
+Open the Target. Under **Setup**, press **+ Generate code** and choose two settings:
 
-An enrollment code takes two settings:
-
-| Field | What to enter |
-|-------|---------------|
-| **Allowed scanner kinds** | The kinds this code may enroll, comma separated. Enter `*` to allow any. |
+| Field | What to choose |
+|-------|----------------|
+| **Allowed scanner kinds** | The kinds this code may enroll, or **All** to allow any. |
 | **TTL (hours)** | How long the code stays usable, up to a maximum of 720 hours. |
 
-For an endpoint rollout, allow only the platform you are deploying to: `endpoint_macos`,
-`endpoint_linux`, or `endpoint_windows`.
+For an endpoint rollout, allow only the platform you are deploying to.
 
-A code allowing `*` for 720 hours enrolls anything for 30 days. Scope both settings to the
-rollout you are running.
+A code allowing every kind for 720 hours enrolls anything for 30 days. Scope both settings to
+the rollout you are running.
 
 The Console shows the code in full **once**, immediately after you generate it. Copy it then.
-Afterwards only the identifier and the expiry remain visible.
+Afterwards only the identifier, the allowed kinds, and the expiry remain visible.
+
+### Create a Scanner Token
+
+The Console lists scanners but does not create scanner tokens. Ask Claude Code through
+[MCP](/owner-guide/register-agents/registering-agents) instead, with the Target ID and the
+scanner kind:
+
+<Prompt description="Mint a Discover scanner token for a network scanner on deployment a1b2c3d4-…">
+Mint a Discover scanner token for a network scanner on deployment a1b2c3d4-…
+</Prompt>
+
+The scanner kind is `vpc_scanner` for a network scanner or an in-cluster Collector, and `cloud_api_aws` for a
+cloud API Collector.
+
+<Warning>
+The response contains the token in plaintext. Store it in your secret manager, and do not
+share the conversation.
+</Warning>
 
 ## Endpoint Collectors
 
@@ -344,7 +359,7 @@ A scanner reports what exists. These Collectors report what people actually use.
 
 ## Verify a Collector Connected
 
-Open the Target in the Console. The Collector appears on the **Scanners** sub-tab once it
+Open the Target in the Console. The Collector appears in the **Scanners** list once it
 checks in, and the header badge shows one of four states:
 
 | Badge | Meaning |
@@ -357,12 +372,6 @@ checks in, and the header badge shows one of four states:
 **Agent stale** and **No agent reporting** appear only on this badge. Check it when a
 Collector stops working.
 
-From the command line:
-
-```bash
-vijil discover scanner-list <target-id>
-```
-
 A new Collector appears within a minute of starting.
 
 A Collector that stays silent for 30 days drops out of the current view, and its findings
@@ -370,7 +379,7 @@ with it.
 
 ## Troubleshooting
 
-**The Collector never appears on the Scanners sub-tab.** Work down this list:
+**The Collector never appears in the Scanners list.** Work down this list:
 
 1. Confirm the service is running, and read its log. On macOS and Linux, read
    `endpoint.log` under `/var/log/vijil-shadow/` first, then `endpoint.err.log` if the first
@@ -378,7 +387,7 @@ with it.
 2. On a macOS or Linux endpoint Collector, confirm `/etc/vijil-shadow/enrollment-code`
    exists and holds the code. On Windows, confirm `C:\ProgramData\vijil-shadow\identity.json` exists.
 3. Confirm the host can reach the control plane outbound on port `443`.
-4. Confirm the control plane address matches the one `vijil discover setup-info` returns.
+4. Confirm the [control plane address](#values-every-collector-needs) is correct.
 5. Confirm the credential is still valid and belongs to **this** Target.
 
 **Uploads fail with HTTP 401.** You minted the token for a different Target than the one the
@@ -395,10 +404,8 @@ Revoking takes effect immediately. Revoking a scanner also removes its findings 
 current view at once, without waiting for the 30-day silence window. Its past reports stay in
 scan history.
 
-```bash
-vijil discover scanner-revoke <scanner-id>
-vijil discover enrollment-code-revoke <code-id>
-```
+Open the Target in the Console and press **Revoke** next to the credential. Collectors are in
+the **Scanners** list, and enrollment codes are under **Setup**.
 
 You cannot revoke the Collector that uses the Target's own install token. Rotate the install
 token instead.
